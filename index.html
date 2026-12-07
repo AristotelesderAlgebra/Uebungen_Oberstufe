@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathe Oberstufe</title>
+<meta name="claude:search" content="Übungs-App Mathe Oberstufe (Q1/Q2). Bereich Analysis: Ableiten, Gleichungen lösen, Graphen von f und f′ lesen, Wissenstest – getrennt in ganzrationale Funktionen und e-Funktionen. Zufällige Aufgaben mit eigener Mathe-Tastatur, Prüfung und Lösungsweg; Analytische Geometrie und Stochastik folgen.">
+<meta name="theme-color" content="#2f5d9e">
+<meta name="description" content="Mathe in der Oberstufe (Q1/Q2) üben – auch offline.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mathe Q1/Q2">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#1d2730; --muted:#6b7680; --line:#e3ddd2;
+  --accent:#2f5d9e; --accent-ink:#ffffff; --accent-soft:#e3ebf6;
+  --ok:#2e7d4f; --ok-soft:#e3f3e8; --warn:#9a6a00; --warn-soft:#fdf3d6; --bad:#b3412f; --bad-soft:#fbe7e2; --op:#a5521a;
+  --key:#ffffff; --key-ink:#1d2730; --key2:#e9e4da;
+  --radius:16px;
+  --math: "STIX Two Text", "Cambria", "Times New Roman", "Noto Serif", serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12171b; --card:#1b2227; --ink:#e8ecef; --muted:#97a2ab; --line:#2b343b;
+    --accent:#82abe3; --accent-ink:#0d1316; --accent-soft:#1c2a3d;
+    --ok:#6cc58f; --ok-soft:#18301f; --warn:#f2c14e; --warn-soft:#352b12; --bad:#ef8a75; --bad-soft:#3a1f1a; --op:#f0a868;
+    --key:#232c32; --key-ink:#e8ecef; --key2:#2d373e;
+  }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; background:var(--bg); color:var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:17px; line-height:1.4}
+body{min-height:100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
+.wrap{max-width:560px; margin:0 auto; padding:16px 16px 28px}
+.math{font-family:var(--math); white-space:nowrap}
+.math i{font-style:italic; padding-right:.04em}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.78em; line-height:1.05; margin:0 .08em}
+.fr>span:first-child{border-bottom:1px solid currentColor; padding:0 .15em}
+
+/* Kopfzeile */
+.top{display:flex; align-items:center; gap:10px; margin-bottom:14px; min-height:44px}
+.back{width:44px; height:44px; border-radius:12px; background:var(--card); border:1px solid var(--line); font-size:22px; display:grid; place-items:center; flex:none}
+.top h1{font-size:20px; margin:0; flex:1; line-height:1.2}
+.top .sub{display:block; font-size:13px; color:var(--muted); font-weight:500}
+.pill{font-size:14px; padding:6px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:600; white-space:nowrap}
+
+/* Startseite */
+.hero{padding:10px 2px 18px}
+.hero h1{font-size:28px; margin:0 0 4px; letter-spacing:-.01em}
+.hero p{margin:0; color:var(--muted)}
+.tile{display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:16px; margin-bottom:12px}
+.tile .ico{width:52px; height:52px; border-radius:14px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center;
+  font-family:var(--math); font-size:17px; flex:none}
+.tile b{display:block; font-size:18px}
+.tile small{color:var(--muted); font-size:14px}
+.tile[disabled]{opacity:.55; cursor:default}
+.tile .arrow{margin-left:auto; color:var(--muted); font-size:22px}
+.install{margin-top:18px; padding:14px 16px; border-radius:var(--radius); background:var(--accent-soft); font-size:15px}
+.install b{display:block; margin-bottom:4px}
+.install button{margin-top:10px; background:var(--accent); color:var(--accent-ink); padding:10px 16px; border-radius:12px; font-weight:600}
+
+/* Stufenliste */
+.level{display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:14px 16px; margin-bottom:10px}
+.level .num{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-weight:700; background:var(--key2); flex:none}
+.level.done .num{background:var(--ok); color:#fff}
+.level b{display:block; font-size:16.5px}
+.level .ex{font-size:15px; color:var(--muted)}
+.level .prog{margin-left:auto; font-size:13px; color:var(--muted); text-align:right; white-space:nowrap}
+.reset{display:block; margin:18px auto 0; color:var(--muted); font-size:14px; text-decoration:underline}
+
+/* Aufgabe */
+.task{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 18px; margin-bottom:12px}
+.task .q{font-size:14px; color:var(--muted); margin-bottom:6px}
+.eq{font-size:26px; overflow-x:auto; padding:4px 0 6px; scrollbar-width:thin}
+.answer{display:flex; align-items:center; min-height:58px; margin-top:12px; padding:8px 14px; border-radius:12px; border:2px solid var(--accent); background:var(--bg);
+  font-size:24px; overflow-x:auto}
+.answer.ok{border-color:var(--ok); background:var(--ok-soft)}
+.answer.bad{border-color:var(--bad); background:var(--bad-soft)}
+.cursor{display:inline-block; width:2px; height:1.05em; background:var(--accent); vertical-align:-.15em; margin:0 1px; animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{font-size:13px; color:var(--muted); margin-top:6px}
+
+.keys{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; user-select:none; -webkit-user-select:none}
+.keys button{height:54px; border-radius:12px; background:var(--key); color:var(--key-ink); border:1px solid var(--line); font-size:22px; font-family:var(--math);
+  box-shadow:0 1px 0 var(--line)}
+.keys button:active{transform:translateY(1px); filter:brightness(.95)}
+.keys .k2{background:var(--key2); font-family:inherit; font-size:18px}
+.keys .go{grid-column:span 2; background:var(--accent); color:var(--accent-ink); font-family:inherit; font-weight:700; font-size:19px; border-color:transparent}
+
+.fb{border-radius:var(--radius); padding:14px 16px; margin-bottom:12px; font-weight:600; display:flex; align-items:center; gap:10px}
+.fb.ok{background:var(--ok-soft); color:var(--ok)}
+.fb.bad{background:var(--bad-soft); color:var(--bad)}
+.fb.info{background:var(--key2); color:var(--ink); font-weight:500}
+.fb .big{font-size:24px}
+.actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px}
+.actions button{height:52px; border-radius:12px; font-weight:600; background:var(--card); border:1px solid var(--line)}
+.actions .primary{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+.actions .full{grid-column:span 2}
+
+.steps-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 12px; margin-bottom:12px}
+.steps-card h2{font-size:15px; margin:0 0 8px 4px; color:var(--muted); font-weight:600}
+.steps-scroll{overflow-x:auto; padding-bottom:4px}
+.steps{display:inline-grid; grid-template-columns:max-content max-content max-content max-content; column-gap:.35em; row-gap:.35em; font-family:var(--math); font-size:clamp(15px, 4.6vw, 21px); align-items:baseline; padding:0 2px}
+.steps .l{text-align:right; white-space:nowrap}
+.steps .r{white-space:nowrap}
+.steps .op{color:var(--op); white-space:nowrap; padding-left:.5em}
+.steps .note{grid-column:2/-1; font-family:system-ui,-apple-system,sans-serif; font-size:13px; color:var(--muted); font-style:italic; margin:-.15em 0 -.05em; white-space:nowrap}
+.steps .res{grid-column:1/-1; margin-top:.4em; padding-top:.4em; border-top:1px solid var(--line); font-weight:600}
+.steps .verdict{grid-column:1/-1; font-family:system-ui,-apple-system,sans-serif; font-size:14px; color:var(--muted)}
+.keys.k5{grid-template-columns:repeat(5,1fr)}
+.keys .go.wide{grid-column:1/-1}
+.keys .pow{font-size:24px}
+.keys .pow .box{opacity:.4; font-size:.8em}
+.keys .var{font-size:24px; background:var(--accent-soft); color:var(--accent)}
+.answer .eqsign{color:var(--muted); margin-right:.45em}
+.fb.almost{background:var(--warn-soft); color:var(--warn)}
+.fb .why{display:block; font-weight:500; color:var(--ink); margin-top:3px}
+.answer.almost{border-color:var(--warn); background:var(--warn-soft)}
+.steps.t{grid-template-columns:max-content max-content}
+.steps.t .r{padding-left:.1em}
+.np-rule{font-size:13px; color:var(--muted); font-style:italic; margin:.5em 2px .4em}
+.branches{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px}
+.branch{display:inline-grid; grid-template-columns:max-content max-content max-content max-content; column-gap:.3em; row-gap:.3em; align-items:baseline;
+  font-family:var(--math); font-size:clamp(15px,4.4vw,19px); padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--bg)}
+.branch .l{text-align:right; white-space:nowrap} .branch .r{white-space:nowrap} .branch .op{color:var(--op); white-space:nowrap; padding-left:.4em}
+.oder{font-style:italic; color:var(--muted); font-size:14px}
+.steps-card > .steps{display:block}
+.nw{white-space:nowrap}
+.fr.frx{font-size:.86em; margin:0 .12em}
+.fr.frx>span{padding:0 .2em; white-space:nowrap}
+.excl{font-size:14px; margin:0 2px 10px; padding:8px 10px; border-radius:10px; background:var(--warn-soft); color:var(--ink)}
+.excl span{color:var(--muted)}
+.probe{font-size:14px; margin:10px 2px 0; color:var(--ink)}
+.keys .qx{font-size:19px}
+.tile .ico .fr{font-size:.8em}
+.hidden{display:none !important}
+
+/* ---- Analysis ---- */
+.area{font-size:22px; margin:26px 2px 2px; letter-spacing:-.01em}
+.hero + .area{margin-top:4px}
+.part{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:12px 2px 10px}
+.part h3{font-size:16px; margin:0}
+.part span{font-size:13px; color:var(--muted)}
+.part2 h3{color:var(--muted)}
+.tile.soon{opacity:.6; margin-top:10px}
+.tile.soon .ico{background:var(--key2); color:var(--ink)}
+.vec{position:relative; display:inline-block}
+.vec::before{content:'→'; position:absolute; left:50%; top:-.72em; transform:translateX(-50%); font-size:.8em; font-style:normal}
+.part2 ~ .tile .ico{background:var(--key2); color:var(--ink)}
+.okc{color:var(--ok); font-weight:600}
+.goal{font-size:13px; color:var(--muted); margin:14px 4px 0; text-align:center}
+.tile .ico sup{font-size:.62em}
+.eq sup, .answer sup, .steps sup, .branch sup, .uv sup, .stmt sup, .quizq sup, .opts sup, .whytext sup, .level sup{font-size:.62em; line-height:0}
+.answer{flex-wrap:nowrap; white-space:nowrap}
+.answer .lab{color:var(--muted); white-space:nowrap}
+.answer .inp{white-space:nowrap}
+.ec, .fn{font-style:normal}
+.fn{margin-right:.05em}
+.op{padding:0 .22em}
+.efr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.8em; line-height:1.1; margin:0 .1em}
+.efr>span{padding:0 .15em; min-width:.7em}
+.efr>span:first-child{border-bottom:1px solid currentColor}
+sup.esup{font-size:.62em; vertical-align:.65em; line-height:0}
+.esqrt, .sq{white-space:nowrap}
+.rad{font-size:1.05em}
+.rin{border-top:1px solid currentColor; padding:0 .12em; margin-left:.02em}
+.slot{display:inline-block; width:.62em; height:.85em; border:1.5px dashed var(--muted); border-radius:3px; vertical-align:-.1em; opacity:.7}
+.keys .tpl{font-size:20px; background:var(--accent-soft); color:var(--accent)}
+.keys .nav{font-size:26px; font-weight:600}
+.keys .box{display:inline-block; width:.62em; height:.78em; border:1.5px solid currentColor; border-radius:3px; vertical-align:-.05em; opacity:.75}
+.keys .box.sm{width:9px; height:10px; border-width:1.4px; vertical-align:0}
+.keys .kfr{display:inline-flex; flex-direction:column; align-items:center; gap:2px; vertical-align:middle}
+.keys .kfr .box{width:.62em; height:.5em}
+.keys .kfr .bar{width:.95em; height:2px; background:currentColor; border-radius:1px}
+.keys button sup{font-size:.62em}
+.steps{grid-template-columns:max-content max-content max-content max-content}
+.steps .e{text-align:center}
+.stxt{font-size:14.5px; line-height:1.45; margin:.45em 4px .35em; color:var(--ink)}
+.stxt sup{font-size:.7em}
+.steps .txt, .branch .txt{grid-column:1/-1; font-family:system-ui,-apple-system,sans-serif; font-size:14px; color:var(--ink); margin:.25em 0 .1em; white-space:normal}
+.steps .txt{max-width:520px}
+.branch .note, .steps .note{white-space:nowrap; width:0; min-width:100%; overflow:visible}
+.uv{display:inline-grid; font-family:var(--math); grid-template-columns:max-content max-content; column-gap:1.6em; row-gap:.2em; padding:6px 10px; margin:.1em 0 .3em; border:1px dashed var(--line); border-radius:10px; font-size:.92em}
+.uv span{white-space:nowrap}
+.branch{grid-template-columns:max-content max-content max-content max-content}
+.branch .e{text-align:center}
+.steps-card + .steps-card{margin-top:0}
+.int{display:inline-flex; align-items:center; font-size:1.25em; margin-right:.05em}
+.int .lim{display:inline-flex; flex-direction:column; font-size:.5em; line-height:1.05; margin-left:.05em}
+.int .lim sup, .int .lim sub{font-size:1em; vertical-align:baseline; line-height:1.05}
+.graph{display:block; width:100%; height:auto; margin:6px 0 2px; touch-action:manipulation}
+.graph .gl{stroke:var(--line); stroke-width:1}
+.graph .ax{stroke:var(--muted); stroke-width:1.4}
+.graph .ah{fill:var(--muted)}
+.graph .tl{font-size:11px; fill:var(--muted); font-family:system-ui,-apple-system,sans-serif}
+.graph .ax-l{font-style:italic; font-family:var(--math); font-size:13px}
+.graph .cv{fill:none; stroke:var(--accent); stroke-width:2.6; stroke-linejoin:round}
+.graph .cv.alt{stroke:var(--op)}
+.graph .cl{fill:var(--accent); font-family:var(--math); font-style:italic; font-size:17px; font-weight:600}
+.stmt{margin-top:10px; padding:12px 14px; border-radius:12px; background:var(--bg); border:1px solid var(--line); font-size:18px; line-height:1.45}
+.tf{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px}
+.tf button, .opts button{border-radius:14px; background:var(--card); border:1px solid var(--line); font-weight:600; transition:background .15s}
+.tf button{height:58px; font-size:19px}
+.opts button{display:block; width:100%; text-align:left; padding:14px 16px; margin-bottom:8px; font-weight:500; font-size:16.5px; line-height:1.45}
+.right{background:var(--ok-soft) !important; border-color:var(--ok) !important; color:var(--ink)}
+.wrong{background:var(--bad-soft) !important; border-color:var(--bad) !important}
+.dim{opacity:.55}
+.quizq{font-size:18.5px; line-height:1.5}
+.gopts{display:grid; gap:8px; margin-bottom:12px}
+.gopt{position:relative; display:block; width:100%; padding:6px 10px 4px 38px; border-radius:14px; background:var(--card); border:1px solid var(--line)}
+.gopt .gl-key{position:absolute; left:10px; top:10px; width:22px; height:22px; border-radius:7px; background:var(--key2); font-weight:700; font-size:14px; display:grid; place-items:center}
+.whytext{font-size:15.5px; line-height:1.55; padding:0 4px}
+.fb .why sup{font-size:.62em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// ================================================================
+//  Analysis – Kern: Bruchzahlen, Zufall, Polynome, Darstellung
+// ================================================================
+const MINUS = '−';
+
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+class Q {
+  constructor(n, d = 1) {
+    if (d === 0) throw new Error('Division durch 0');
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d); this.n = n / g; this.d = d / g;
+    if (this.n === 0) this.n = 0;
+  }
+  static of(x) {
+    if (x instanceof Q) return x;
+    if (Number.isInteger(x)) return new Q(x, 1);
+    // endliche Dezimalzahl (z. B. 0.5, 0.25, 1.5)
+    for (const d of [10, 100, 1000, 10000]) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-12) return new Q(n, d); }
+    throw new Error('keine Bruchzahl: ' + x);
+  }
+  add(o) { o = Q.of(o); return new Q(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { o = Q.of(o); return new Q(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { o = Q.of(o); return new Q(this.n * o.n, this.d * o.d); }
+  div(o) { o = Q.of(o); return new Q(this.n * o.d, this.d * o.n); }
+  neg() { return new Q(-this.n, this.d); }
+  abs() { return new Q(Math.abs(this.n), this.d); }
+  isZero() { return this.n === 0; }
+  isOne() { return this.n === 1 && this.d === 1; }
+  isNeg() { return this.n < 0; }
+  isInt() { return this.d === 1; }
+  eq(o) { o = Q.of(o); return this.n === o.n && this.d === o.d; }
+  cmp(o) { o = Q.of(o); return this.n * o.d - o.n * this.d; }
+  val() { return this.n / this.d; }
+}
+const q = (n, d = 1) => new Q(n, d);
+
+// ---------- Zufall ----------
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const nz = (a, b) => { let v; do { v = rnd(a, b); } while (v === 0); return v; };
+const chance = p => Math.random() < p;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickN(arr, n) { return shuffle(arr.slice()).slice(0, n); }
+
+// ---------- Zahlen darstellen ----------
+// endlicher Dezimalbruch mit Komma (max. 3 Nachkommastellen), sonst null
+function decStr(x) {
+  x = Q.of(x); let d = x.d, k = 0;
+  while (d % 2 === 0) { d /= 2; } while (d % 5 === 0) { d /= 5; }
+  if (d !== 1) return null;
+  const v = Math.abs(x.val());
+  for (k = 0; k <= 3; k++) { const s = v.toFixed(k); if (Math.abs(parseFloat(s) - v) < 1e-12) return s.replace('.', ','); }
+  return null;
+}
+function frHTML(a, b) { return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+function numHTML(x, dec = false) { // Betrag
+  x = Q.of(x).abs();
+  if (x.isInt()) return String(x.n);
+  if (dec) { const s = decStr(x); if (s) return s; }
+  return frHTML(x.n, x.d);
+}
+function sNumHTML(x, dec = false) { x = Q.of(x); return (x.isNeg() ? MINUS : '') + numHTML(x, dec); }
+// Zahl in Klammern, wenn negativ (zum Einsetzen)
+function pNumHTML(x, dec = false) { x = Q.of(x); return x.isNeg() ? '(' + sNumHTML(x, dec) + ')' : numHTML(x, dec); }
+const X = '<i>x</i>';
+function powHTML(base, n) { return n === 1 ? base : `${base}<sup>${n}</sup>`; }
+function xpow(n, v = 'x') { return n === 0 ? '' : powHTML(`<i>${v}</i>`, n); }
+function joinSigned(items) { // [{neg, body}]
+  if (!items.length) return '0';
+  return items.map((it, i) => i === 0 ? (it.neg ? MINUS : '') + it.body : (it.neg ? ` ${MINUS} ` : ' + ') + it.body).join('');
+}
+
+// ---------- Polynome: Array von Q, Index = Grad ----------
+const P = (...cs) => cs.map(c => Q.of(c));                // P(a0, a1, a2, …)
+function ptrim(p) { const r = p.slice(); while (r.length > 1 && r[r.length - 1].isZero()) r.pop(); return r.length ? r : [q(0)]; }
+function pdeg(p) { p = ptrim(p); return p.length === 1 && p[0].isZero() ? -1 : p.length - 1; }
+function padd(a, b) { const r = []; for (let i = 0; i < Math.max(a.length, b.length); i++) r.push((a[i] || q(0)).add(b[i] || q(0))); return ptrim(r); }
+function pscale(a, k) { return ptrim(a.map(c => c.mul(k))); }
+function pmul(a, b) { const r = Array(a.length + b.length - 1).fill(0).map(() => q(0)); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] = r[i + j].add(x.mul(y)); })); return ptrim(r); }
+function pderiv(a) { return a.length <= 1 ? [q(0)] : ptrim(a.slice(1).map((c, i) => c.mul(i + 1))); }
+function pint(a) { return [q(0), ...a.map((c, i) => c.div(i + 1))]; } // Stammfunktion mit C = 0
+function pevalQ(a, x) { x = Q.of(x); let s = q(0); for (let i = a.length - 1; i >= 0; i--) s = s.mul(x).add(a[i]); return s; }
+function peval(a, x) { let s = 0; for (let i = a.length - 1; i >= 0; i--) s = s * x + a[i].val(); return s; }
+function pzero(p) { return pdeg(p) === -1; }
+function pconst(p) { return pdeg(p) <= 0; }
+function fromRoots(k, roots) { let p = P(k); for (const r of roots) p = pmul(p, [Q.of(r).neg(), q(1)]); return p; }
+
+function monoBody(c, n, dec, v = 'x') { // Betrag von c·x^n
+  c = Q.of(c).abs();
+  if (n > 0 && c.isOne()) return xpow(n, v);
+  return numHTML(c, dec) + xpow(n, v);
+}
+function polyItems(p, dec, v = 'x') { const it = []; for (let i = p.length - 1; i >= 0; i--) if (!p[i].isZero()) it.push({ neg: p[i].isNeg(), body: monoBody(p[i], i, dec, v) }); return it; }
+function polyHTML(p, dec = false, v = 'x') { return joinSigned(polyItems(ptrim(p), dec, v)); }
+// Polynom als Faktor (mit Klammer, wenn mehrere Summanden)
+function polyFactorHTML(p, dec = false, v = 'x') { return polyTermCount(p) > 1 ? '(' + polyHTML(p, dec, v) + ')' : polyHTML(p, dec, v); }
+const sqrtHTML = inner => `<span class="sq"><span class="rad">√</span><span class="rin">${inner}</span></span>`;
+// Polynom als Faktor: Klammer nötig, wenn mehr als ein Summand
+function polyTermCount(p) { return p.filter(c => !c.isZero()).length; }
+
+// ---------- Text in Eingabe-Syntax (für Musterlösung und Tests) ----------
+function qText(x, dec = false) {
+  x = Q.of(x); const s = x.isNeg() ? '-' : ''; const a = x.abs();
+  if (a.isInt()) return s + a.n;
+  if (dec && decStr(a)) return s + decStr(a);
+  return s + `\\frac{${a.n}}{${a.d}}`;
+}
+function polyText(p, dec = false) {
+  p = ptrim(p); let out = '';
+  for (let i = p.length - 1; i >= 0; i--) {
+    const c = p[i]; if (c.isZero()) continue;
+    const neg = c.isNeg(), a = c.abs();
+    out += neg ? '-' : (out ? '+' : '');
+    if (!(i > 0 && a.isOne())) out += qText(a, dec);
+    if (i === 1) out += 'x'; else if (i > 1) out += `x^{${i}}`;
+  }
+  return out || '0';
+}
+
+// ================================================================
+//  Eingabe-Editor: Bruch, Hochzahl, Wurzel, ln – als Baum
+// ================================================================
+// Zeile: {items:[Knoten], parent: Knoten|null}
+// Knoten: {t:'ch', c} | {t:'ln'} | {t:'sup', r} | {t:'frac', n, d} | {t:'sqrt', r}
+function mkRow(parent = null) { return { items: [], parent }; }
+function mkNode(t, extra = {}) {
+  const n = { t, parent: null, ...extra };
+  if (t === 'sup' || t === 'sqrt') n.r = mkRow(n);
+  if (t === 'frac') { n.n = mkRow(n); n.d = mkRow(n); }
+  return n;
+}
+const childRows = n => n.t === 'frac' ? [n.n, n.d] : (n.t === 'sup' || n.t === 'sqrt') ? [n.r] : [];
+const isBox = n => childRows(n).length > 0;
+const rowEmpty = r => r.items.length === 0;
+
+class Editor {
+  constructor() { this.clear(); }
+  clear() { this.root = mkRow(); this.row = this.root; this.idx = 0; }
+  isEmpty() { return rowEmpty(this.root); }
+  insertNode(n) { n.parent = this.row; this.row.items.splice(this.idx, 0, n); this.idx++; return n; }
+  enter(row, atEnd) { this.row = row; this.idx = atEnd ? row.items.length : 0; }
+  count(r = this.root) { return r.items.reduce((s, n) => s + 1 + childRows(n).reduce((t, c) => t + this.count(c), 0), 0); }
+  // Taste verarbeiten
+  key(k) {
+    if (this.count() > 80 && !['del', 'clr', 'left', 'right'].includes(k)) return;
+    switch (k) {
+      case 'del': return this.del();
+      case 'clr': return this.clear();
+      case 'left': return this.left();
+      case 'right': return this.right();
+      case 'sup': { const n = this.insertNode(mkNode('sup')); this.enter(n.r, false); return; }
+      case 'sq': { const n = this.insertNode(mkNode('sup')); n.r.items.push({ t: 'ch', c: '2', parent: n.r }); return; }
+      case 'exp': { this.insertNode({ t: 'ch', c: 'e' }); const n = this.insertNode(mkNode('sup')); this.enter(n.r, false); return; }
+      case 'sqrt': { const n = this.insertNode(mkNode('sqrt')); this.enter(n.r, false); return; }
+      case 'ln': { this.insertNode({ t: 'ln' }); this.insertNode({ t: 'ch', c: '(' }); return; }
+      case 'frac': return this.frac();
+      case ';': { // Trennzeichen immer auf der obersten Ebene
+        while (this.row !== this.root) { const p = this.row.parent; this.row = p.parent; this.idx = p.parent.items.indexOf(p) + 1; }
+        this.insertNode({ t: 'ch', c: ';' }); return;
+      }
+      default: this.insertNode({ t: 'ch', c: k });
+    }
+  }
+  frac() {
+    // Zahl direkt vor dem Cursor wandert in den Zähler
+    let j = this.idx;
+    while (j > 0 && this.row.items[j - 1].t === 'ch' && /[0-9,x]/.test(this.row.items[j - 1].c)) j--;
+    const moved = this.row.items.splice(j, this.idx - j);
+    this.idx = j;
+    const n = this.insertNode(mkNode('frac'));
+    if (moved.length) { moved.forEach(m => { m.parent = n.n; }); n.n.items = moved; this.enter(n.d, false); }
+    else this.enter(n.n, false);
+  }
+  right() {
+    const r = this.row;
+    if (this.idx < r.items.length) {
+      const n = r.items[this.idx];
+      if (isBox(n)) this.enter(childRows(n)[0], false); else this.idx++;
+      return;
+    }
+    const p = r.parent; if (!p) return;
+    if (p.t === 'frac' && r === p.n) return this.enter(p.d, false);
+    this.row = p.parent; this.idx = p.parent.items.indexOf(p) + 1;
+  }
+  left() {
+    const r = this.row;
+    if (this.idx > 0) {
+      const n = r.items[this.idx - 1];
+      if (isBox(n)) { const cr = childRows(n); this.enter(cr[cr.length - 1], true); } else this.idx--;
+      return;
+    }
+    const p = r.parent; if (!p) return;
+    if (p.t === 'frac' && r === p.d) return this.enter(p.n, true);
+    this.row = p.parent; this.idx = p.parent.items.indexOf(p);
+  }
+  del() {
+    const r = this.row;
+    if (this.idx > 0) {
+      const n = r.items[this.idx - 1];
+      if (isBox(n) && !childRows(n).every(rowEmpty)) { const cr = childRows(n); this.enter(cr[cr.length - 1], true); return; }
+      r.items.splice(this.idx - 1, 1); this.idx--;
+      // „e“ vor einer gelöschten Hochzahl mit entfernen? Nein – bleibt sichtbar stehen.
+      return;
+    }
+    const p = r.parent; if (!p) return;
+    if (p.t === 'frac' && r === p.d) return this.enter(p.n, true);
+    const pr = p.parent, pi = pr.items.indexOf(p);
+    if (childRows(p).every(rowEmpty)) { pr.items.splice(pi, 1); this.row = pr; this.idx = pi; }
+    else { this.row = pr; this.idx = pi; }
+  }
+  // Darstellung als HTML
+  html(showCursor = true) { return renderRow(this.root, showCursor ? this : null, true); }
+}
+
+function chHTML(c, prev) {
+  if (c === 'x') return '<i>x</i>';
+  if (c === 'e') return '<span class="ec">e</span>';
+  if (c === '*') return '<span class="op">·</span>';
+  if (c === ';') return ';&nbsp;';
+  if (c === '+' || c === '-') {
+    const sym = c === '-' ? MINUS : '+';
+    const binary = prev && !(prev.t === 'ch' && (prev.c === '(' || prev.c === ';'));
+    return binary ? `<span class="op">${sym}</span>` : sym;
+  }
+  return c;
+}
+function renderRow(row, ed, top = false) {
+  const cur = ed && ed.row === row;
+  let out = '';
+  row.items.forEach((n, i) => {
+    if (cur && ed.idx === i) out += '<span class="cursor"></span>';
+    const prev = row.items[i - 1];
+    if (n.t === 'ch') out += chHTML(n.c, prev);
+    else if (n.t === 'ln') out += '<span class="fn">ln</span>';
+    else if (n.t === 'sup') out += `<sup class="esup">${renderRow(n.r, ed)}</sup>`;
+    else if (n.t === 'sqrt') out += `<span class="esqrt"><span class="rad">√</span><span class="rin">${renderRow(n.r, ed)}</span></span>`;
+    else if (n.t === 'frac') out += `<span class="efr"><span>${renderRow(n.n, ed)}</span><span>${renderRow(n.d, ed)}</span></span>`;
+  });
+  if (cur && ed.idx === row.items.length) out += '<span class="cursor"></span>';
+  if (!row.items.length && !top && !cur) out = '<span class="slot"></span>';
+  return out;
+}
+
+// ---------- Text <-> Baum (Musterlösungen, Tests, Computertastatur) ----------
+// Syntax: x^{2}  \frac{a}{b}  \sqrt{3}  ln(5)  e^{2x}  ;  * für Mal
+function fromText(s) {
+  let i = 0;
+  function group(row) { // liest {…}
+    if (s[i] !== '{') throw new Error('{ erwartet bei ' + i + ' in ' + s);
+    i++; readInto(row, '}'); i++;
+  }
+  function readInto(row, stop) {
+    while (i < s.length && s[i] !== stop) {
+      if (s.startsWith('\\frac', i)) { i += 5; const n = mkNode('frac'); n.parent = row; group(n.n); group(n.d); row.items.push(n); }
+      else if (s.startsWith('\\sqrt', i)) { i += 5; const n = mkNode('sqrt'); n.parent = row; group(n.r); row.items.push(n); }
+      else if (s.startsWith('ln', i)) { i += 2; row.items.push({ t: 'ln', parent: row }); }
+      else if (s[i] === '^') { i++; const n = mkNode('sup'); n.parent = row; group(n.r); row.items.push(n); }
+      else if (s[i] === ' ') i++;
+      else { let c = s[i++]; if (c === '−') c = '-'; if (c === '·') c = '*'; if (c === '.') c = ','; row.items.push({ t: 'ch', c, parent: row }); }
+    }
+  }
+  const root = mkRow(); readInto(root, null);
+  fixParents(root);
+  return root;
+}
+function fixParents(row) { row.items.forEach(n => { n.parent = row; childRows(n).forEach(c => { c.parent = n; fixParents(c); }); }); }
+function toText(row) {
+  return row.items.map(n => n.t === 'ch' ? n.c : n.t === 'ln' ? 'ln' : n.t === 'sup' ? `^{${toText(n.r)}}`
+    : n.t === 'sqrt' ? `\\sqrt{${toText(n.r)}}` : `\\frac{${toText(n.n)}}{${toText(n.d)}}`).join('');
+}
+function editorFromText(s) { const e = new Editor(); e.root = fromText(s); e.row = e.root; e.idx = e.root.items.length; return e; }
+
+// ================================================================
+//  Parser für die Eingabe, Auswertung, Gleichwertigkeit, Normalform
+// ================================================================
+class PErr extends Error { }
+
+// Zeile -> Tokenliste
+function tokens(row) {
+  const out = [], it = row.items;
+  for (let i = 0; i < it.length; i++) {
+    const n = it[i];
+    if (n.t === 'ch' && /[0-9,]/.test(n.c)) {
+      let s = '';
+      while (i < it.length && it[i].t === 'ch' && /[0-9,]/.test(it[i].c)) s += it[i++].c;
+      i--;
+      if ((s.match(/,/g) || []).length > 1) throw new PErr('Eine Zahl hat zwei Kommas.');
+      const v = parseFloat((s.startsWith(',') ? '0' : '') + s.replace(',', '.'));
+      out.push({ k: 'num', v, s });
+    } else if (n.t === 'ch') out.push({ k: n.c });
+    else out.push({ k: n.t, node: n });
+  }
+  return out;
+}
+
+function parseRow(row, opts = {}) {
+  if (rowEmpty(row)) throw new PErr('Ein Feld ist noch leer.');
+  const T = tokens(row); let p = 0;
+  const peek = () => T[p], next = () => T[p++];
+  const startsFactor = t => t && ['num', 'x', 'e', '(', 'frac', 'sqrt', 'ln'].includes(t.k);
+  function expr() {
+    let a = term();
+    while (peek() && (peek().k === '+' || peek().k === '-')) { const op = next().k; const b = term(); a = { k: op, a, b }; }
+    return a;
+  }
+  function term() { // Vorzeichen gilt für das ganze Produkt: −2x = −(2x)
+    const t0 = peek();
+    if (t0 && t0.k === '-') { next(); return { k: 'neg', a: term() }; }
+    if (t0 && t0.k === '+') { next(); return { k: 'pos', a: term() }; }
+    let a = power();
+    for (; ;) {
+      const t = peek();
+      if (t && t.k === '*') { next(); a = { k: '*', a, b: unary(), imp: false }; }
+      else if (startsFactor(t)) a = { k: '*', a, b: power(), imp: true };
+      else return a;
+    }
+  }
+  function unary() {
+    const t = peek();
+    if (t && t.k === '-') { next(); return { k: 'neg', a: unary() }; }
+    if (t && t.k === '+') { next(); return { k: 'pos', a: unary() }; }
+    return power();
+  }
+  function power() {
+    let a = atom();
+    while (peek() && peek().k === 'sup') { const t = next(); a = { k: '^', a, b: parseRow(t.node.r, opts) }; }
+    return a;
+  }
+  function atom() {
+    const t = next();
+    if (!t) throw new PErr('Da fehlt noch etwas am Ende.');
+    switch (t.k) {
+      case 'num': return { k: 'n', v: t.v, s: t.s };
+      case 'x': if (opts.noX) throw new PErr('Hier darf kein <i>x</i> vorkommen.'); return { k: 'x' };
+      case 'e': return { k: 'e' };
+      case '(': {
+        const a = expr();
+        if (peek() && peek().k === ')') next();
+        else if (peek()) throw new PErr('Klammer passt nicht.');
+        return { k: 'par', a };
+      }
+      case 'frac': return { k: '/', a: parseRow(t.node.n, opts), b: parseRow(t.node.d, opts) };
+      case 'sqrt': return { k: 'sqrt', a: parseRow(t.node.r, opts) };
+      case 'ln': return { k: 'ln', a: power() };
+      case 'sup': throw new PErr('Die Hochzahl steht an keiner Basis.');
+      case ')': throw new PErr('Klammer passt nicht.');
+      case ';': throw new PErr('Das ; trennt nur mehrere Lösungen.');
+      default: throw new PErr('Da steht ein Rechenzeichen zu viel.');
+    }
+  }
+  const a = expr();
+  if (p < T.length) throw new PErr(T[p].k === ')' ? 'Klammer passt nicht.' : 'Diese Eingabe kann ich nicht lesen.');
+  return a;
+}
+
+function ev(a, x) {
+  switch (a.k) {
+    case 'n': return a.v;
+    case 'x': return x;
+    case 'e': return Math.E;
+    case '+': return ev(a.a, x) + ev(a.b, x);
+    case '-': return ev(a.a, x) - ev(a.b, x);
+    case '*': return ev(a.a, x) * ev(a.b, x);
+    case '/': return ev(a.a, x) / ev(a.b, x);
+    case '^': return Math.pow(ev(a.a, x), ev(a.b, x));
+    case 'neg': return -ev(a.a, x);
+    case 'pos': case 'par': return ev(a.a, x);
+    case 'sqrt': return Math.sqrt(ev(a.a, x));
+    case 'ln': return Math.log(ev(a.a, x));
+  }
+  return NaN;
+}
+
+const SAMPLE = [-2.31, -1.37, -0.53, 0.29, 0.83, 1.41, 2.07, 2.73];
+const near = (u, r, tol = 1e-7) => Number.isFinite(u) && Math.abs(u - r) <= tol * Math.max(1, Math.abs(r));
+function sameFn(ast, ref) {
+  let used = 0;
+  for (const x of SAMPLE) {
+    const r = ref(x); if (!Number.isFinite(r)) continue;
+    used++; if (!near(ev(ast, x), r)) return false;
+  }
+  return used > 0;
+}
+function hasX(a) { return a.k === 'x' || ['a', 'b'].some(k => a[k] && hasX(a[k])); }
+
+// ---------- Normalform ganzrationaler Ergebnisse ----------
+// Liefert null (alles zusammengefasst) oder einen Hinweistext
+function polyFormIssue(ast) {
+  const terms = [];
+  (function flat(a, neg) {
+    if (a.k === '+') { flat(a.a, neg); flat(a.b, neg); }
+    else if (a.k === '-') { flat(a.a, neg); flat(a.b, !neg); }
+    else terms.push({ a, neg });
+  })(ast, false);
+  const seen = new Set();
+  for (let i = 0; i < terms.length; i++) {
+    let a = terms[i].a;
+    if (a.k === 'pos') return 'Schreibe nur ein Rechenzeichen, z. B. „+ 3“ statt „+ +3“.';
+    if (a.k === 'neg') {
+      if (i > 0) return 'Schreibe nur ein Rechenzeichen, z. B. „− 3“ statt „+ −3“.';
+      a = a.a; if (a.k === 'neg' || a.k === 'pos') return 'Zwei Vorzeichen hintereinander – fasse sie zusammen.';
+    }
+    const m = monomial(a);
+    if (typeof m === 'string') return m;
+    if (m.c === 0 && terms.length > 1) return 'Summanden mit dem Wert 0 lässt man weg.';
+    if (seen.has(m.n)) return 'Gleichartige Summanden kommen noch mehrfach vor – fasse sie zusammen.';
+    seen.add(m.n);
+  }
+  return null;
+}
+const isInt = a => a.k === 'n' && !a.s.includes(',');
+function coefOf(a) { // Zahl oder Bruch aus ganzen Zahlen
+  if (a.k === 'n') return { c: a.v, s: a.s };
+  if (a.k === '/' && isInt(a.a) && isInt(a.b)) {
+    if (a.b.v === 0) return 'Durch 0 kann man nicht teilen.';
+    if (a.b.v === 1) return 'Ein Bruch mit Nenner 1 ist eine ganze Zahl – schreibe sie ohne Bruch.';
+    if (gcd(a.a.v, a.b.v) > 1) return 'Kürze den Bruch noch.';
+    return { c: a.a.v / a.b.v, s: 'frac' };
+  }
+  return null;
+}
+function xPart(a) { // x oder x^k, liefert Grad
+  if (a.k === 'x') return 1;
+  if (a.k === '^' && a.a.k === 'x' && isInt(a.b)) {
+    if (a.b.v === 1) return 'Schreibe <i>x</i> statt <i>x</i><sup>1</sup>.';
+    if (a.b.v === 0) return '<i>x</i><sup>0</sup> ist 1 – schreibe das einfacher.';
+    return a.b.v;
+  }
+  return null;
+}
+const CALC = 'Rechne Produkte und Klammern noch aus.';
+function monomial(a) {
+  const c0 = coefOf(a); if (c0) return typeof c0 === 'string' ? c0 : { c: c0.c, n: 0 };
+  const x0 = xPart(a); if (x0) return typeof x0 === 'string' ? x0 : { c: 1, n: x0 };
+  if (a.k === '*') {
+    const c = coefOf(a.a), xp = xPart(a.b);
+    if (c && xp) {
+      if (typeof c === 'string') return c; if (typeof xp === 'string') return xp;
+      if (c.c === 1 && c.s !== 'frac') return 'Schreibe <i>x</i> statt 1<i>x</i>.';
+      return { c: c.c, n: xp };
+    }
+    return CALC;
+  }
+  if (a.k === '/' && isInt(a.b)) { // z. B. x³/3
+    const m = monomial(a.a);
+    if (typeof m === 'string') return m;
+    if (m.n > 0 && Math.abs(m.c) === 1) return { c: m.c / a.b.v, n: m.n };
+    return CALC;
+  }
+  return CALC;
+}
+
+// ---------- Lösungsmenge ----------
+// Liefert {empty:true} oder {vals:[{v, approx, s}]}, wirft PErr
+function parseSet(row) {
+  if (row.items.length === 1 && row.items[0].t === 'ch' && row.items[0].c === '∅') return { empty: true };
+  const parts = [[]];
+  row.items.forEach(n => { if (n.t === 'ch' && n.c === ';') parts.push([]); else parts[parts.length - 1].push(n); });
+  if (parts.length === 1 && !parts[0].length) throw new PErr('Bitte gib zuerst eine Lösung ein.');
+  const vals = parts.map(items => {
+    if (!items.length) throw new PErr('Zwischen zwei ; fehlt eine Zahl.');
+    const r = { items, parent: null };
+    const a = parseRow(r, { noX: true });
+    const v = ev(a, NaN);
+    if (!Number.isFinite(v)) throw new PErr('Ein Wert ist nicht definiert (z. B. Wurzel aus einer negativen Zahl).');
+    return { v, dec: isDecimalOnly(a) };
+  });
+  return { vals };
+}
+function isDecimalOnly(a) { // reine Kommazahl mit Nachkommastellen, evtl. mit Vorzeichen
+  if (a.k === 'neg' || a.k === 'pos') return isDecimalOnly(a.a);
+  return a.k === 'n' && a.s.includes(',');
+}
+// Vergleich mit der richtigen Menge: 'ok' | 'approx' | 'bad'
+function compareSet(ans, sol) {
+  if (ans.empty || sol.length === 0) return ans.empty && sol.length === 0 ? 'ok' : 'bad';
+  const uniq = [];
+  for (const a of ans.vals) if (!uniq.some(u => near(u.v, a.v, 1e-9))) uniq.push(a);
+  if (uniq.length !== sol.length) return 'bad';
+  let approx = false;
+  const used = new Set();
+  for (const a of uniq) {
+    let j = sol.findIndex((s, k) => !used.has(k) && near(a.v, s, 1e-9));
+    if (j < 0) {
+      j = sol.findIndex((s, k) => !used.has(k) && a.dec && Math.abs(a.v - s) < 0.0051 * Math.max(1, Math.abs(s)));
+      if (j < 0) return 'bad';
+      approx = true;
+    }
+    used.add(j);
+  }
+  return approx ? 'approx' : 'ok';
+}
+
+// ================================================================
+//  Exakte Lösungswerte und Löser für P(x) = 0 mit Lösungsweg
+// ================================================================
+// Wert: {v: Zahl, html, text}
+function vQ(x) { x = Q.of(x); return { v: x.val(), html: sNumHTML(x), text: qText(x) }; }
+// a + c·√r  (r quadratfrei > 1, c ≠ 0)
+function vRoot(a, c, r) {
+  a = Q.of(a); c = Q.of(c);
+  const cAbs = c.abs(), rootBody = (cAbs.isOne() ? '' : cAbs.isInt() ? String(cAbs.n) : '') + sqrtHTML(r);
+  const body = cAbs.isInt() ? rootBody : frHTML((cAbs.n === 1 ? '' : cAbs.n) + sqrtHTML(r), cAbs.d);
+  const tBody = (cAbs.isInt() ? (cAbs.isOne() ? '' : cAbs.n) + `\\sqrt{${r}}` : `\\frac{${cAbs.n === 1 ? '' : cAbs.n}\\sqrt{${r}}}{${cAbs.d}}`);
+  const html = a.isZero() ? (c.isNeg() ? MINUS : '') + body : sNumHTML(a) + (c.isNeg() ? ` ${MINUS} ` : ' + ') + body;
+  const text = a.isZero() ? (c.isNeg() ? '-' : '') + tBody : qText(a) + (c.isNeg() ? '-' : '+') + tBody;
+  return { v: a.val() + c.val() * Math.sqrt(r), html, text };
+}
+// Quadratwurzel einer nichtnegativen Bruchzahl: {exact: Q} oder {c, r} mit √x = c·√r
+function sqrtQ(x) {
+  x = Q.of(x);
+  const sq = n => { const s = Math.round(Math.sqrt(n)); return s * s === n ? s : null; };
+  if (sq(x.n) !== null && sq(x.d) !== null) return { exact: q(sq(x.n), sq(x.d)) };
+  let n = x.n * x.d, s = 1; // √(n/d) = √(n·d)/d
+  for (let f = 2; f * f <= n; f++) while (n % (f * f) === 0) { n /= f * f; s *= f; }
+  return { c: q(s, x.d), r: n };
+}
+function cbrtQ(x) { x = Q.of(x); const c = v => { const s = Math.round(Math.cbrt(v)); return s * s * s === v ? s : null; }; const a = c(x.n), b = c(x.d); return a !== null && b !== null ? q(a, b) : null; }
+function root4Q(x) { const s = sqrtQ(x); if (!s.exact) return null; const t = sqrtQ(s.exact); return t.exact || null; }
+const byV = (a, b) => a.v - b.v;
+function setHTML(vals) { return vals.length ? `<i>L</i> = {${vals.slice().sort(byV).map(v => v.html).join('; ')}}` : '<i>L</i> = { }'; }
+function setText(vals) { return vals.length ? vals.slice().sort(byV).map(v => v.text).join(';') : '∅'; }
+
+// ---------- Schritt-Bausteine ----------
+const S = {
+  eq: (l, r, op = '', note = '') => ({ k: 'eq', l, r, op, note }),
+  text: html => ({ k: 'text', html }),
+  res: html => ({ k: 'res', html }),
+  branches: (list, rule = '', sep = 'oder') => ({ k: 'branches', list, rule, sep }),
+  grid: rows => ({ k: 'grid', rows }),
+};
+const opAdd = (c, dec = false) => { c = Q.of(c); return c.isNeg() ? `| ${MINUS} ${numHTML(c, dec)}` : `| + ${numHTML(c, dec)}`; };
+const opDiv = (c, dec = false) => `| : ${pNumHTML(c, dec)}`;
+const NP_RULE = 'Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist:';
+const sub12 = (v = 'x') => `<i>${v}</i><sub>1,2</sub>`;
+const subI = (i, v = 'x') => `<i>${v}</i><sub>${i}</sub>`;
+
+// ---------- Löser ----------
+// Liefert {steps:[…], sols:[Wert]} für p(x) = 0. Zeilen beginnen mit der Gleichung selbst.
+function solvePoly(p, v = 'x', opts = {}) {
+  p = ptrim(p);
+  const d = pdeg(p), V = `<i>${v}</i>`;
+  const first = opts.skipFirst ? [] : [S.eq(polyHTML(p, false, v), '0')];
+  if (d <= 0) return { steps: first, sols: [] }; // tritt nicht auf
+  const nzIdx = p.map((c, i) => c.isZero() ? null : i).filter(i => i !== null);
+  const low = nzIdx[0];
+  // nur ein Summand: a·x^m = 0
+  if (nzIdx.length === 1) {
+    const st = first.slice();
+    if (d > 1) st.push(S.eq(V, '0', '', `<i>${v}</i><sup>${d}</sup> = 0 nur für ${V} = 0`));
+    else if (!p[1].isOne()) st.push(S.eq(V, '0', opDiv(p[1])));
+    return { steps: fixOps(st, p, v), sols: [vQ(0)] };
+  }
+  // Ausklammern von x^low
+  if (low >= 1) {
+    const rest = ptrim(p.slice(low));
+    const st = first.slice();
+    st.push(S.eq(xpow(low, v) + '·' + polyFactorHTML(rest, false, v), '0', '', `${xpow(low, v)} ausklammern`));
+    const b1 = [S.eq(xpow(low, v), '0')]; if (low > 1) b1.push(S.eq(V, '0'));
+    const r2 = solvePoly(rest, v, opts);
+    const sols = [vQ(0), ...r2.sols.filter(s => Math.abs(s.v) > 1e-12)];
+    const b2 = r2.steps;
+    if (!r2.sols.length) b2.push(S.text('keine Lösung'));
+    st.push(S.branches([b1, b2], NP_RULE));
+    return { steps: st, sols };
+  }
+  if (d === 1) return linear(p, v, first);
+  if (d === 2 && p[1].isZero()) return pureQuad(p, v, first);
+  if (d === 2) return pq(p, v, first);
+  if (d === 3 && p[1].isZero() && p[2].isZero()) return pureCubic(p, v, first);
+  if (d === 4 && p[1].isZero() && p[3].isZero() && p[2].isZero()) return pure4(p, v, first);
+  if (d === 4 && p[1].isZero() && p[3].isZero()) return subst(p, v, first);
+  throw new Error('nicht lösbar: ' + polyText(p));
+}
+function fixOps(st, p, v) { // setzt Rechenoperation in die erste Zeile, wenn sie fehlt
+  if (st.length >= 2 && st[0].k === 'eq' && !st[0].op && st[1].op) { st[0].op = st[1].op; st[1].op = ''; }
+  return st;
+}
+function linear(p, v, first) {
+  const a = p[1], b = p[0], V = `<i>${v}</i>`, st = first.slice();
+  // Rechenzeichen stehen jeweils hinter der Zeile, auf die sie angewendet werden
+  if (!st.length) st.push(S.eq(polyHTML(p, false, v), '0'));
+  const x = b.neg().div(a);
+  if (!b.isZero()) {
+    st[st.length - 1].op = opAdd(b.neg());
+    if (a.isOne()) { st.push(S.eq(V, sNumHTML(x))); return { steps: st, sols: [vQ(x)] }; }
+    st.push(S.eq(monoBody(a, 1, false, v).replace(/^/, a.isNeg() ? MINUS : ''), sNumHTML(b.neg())));
+  }
+  st[st.length - 1].op = opDiv(a);
+  st.push(S.eq(V, sNumHTML(x)));
+  return { steps: st, sols: [vQ(x)] };
+}
+function pureQuad(p, v, first) { // a x² + c = 0
+  const a = p[2], c = p[0], V = `<i>${v}</i>`, st = first.slice();
+  if (!st.length) st.push(S.eq(polyHTML(p, false, v), '0'));
+  let rhs = c.neg();
+  if (!c.isZero()) { st[st.length - 1].op = opAdd(c.neg()); }
+  if (!a.isOne()) {
+    if (!c.isZero()) st.push(S.eq((a.isNeg() ? MINUS : '') + monoBody(a, 2, false, v), sNumHTML(rhs)));
+    st[st.length - 1].op = opDiv(a); rhs = rhs.div(a);
+  }
+  if (!(st[st.length - 1].l === xpow(2, v) && st[st.length - 1].r === sNumHTML(rhs))) st.push(S.eq(xpow(2, v), sNumHTML(rhs)));
+  return finishSquare(rhs, v, st);
+}
+function finishSquare(rhs, v, st) { // x² = rhs
+  const V = `<i>${v}</i>`;
+  if (rhs.isNeg()) { st.push(S.text(`Ein Quadrat ist nie negativ – keine Lösung.`)); return { steps: st, sols: [] }; }
+  if (rhs.isZero()) { st.push(S.eq(V, '0')); return { steps: st, sols: [vQ(0)] }; }
+  st[st.length - 1].op = '| √';
+  const r = sqrtQ(rhs);
+  if (r.exact) {
+    st.push(S.eq(V, '±' + sqrtHTML(numHTML(rhs)) + ' = ±' + numHTML(r.exact)));
+    return { steps: st, sols: [vQ(r.exact.neg()), vQ(r.exact)] };
+  }
+  const plus = vRoot(0, r.c, r.r), minus = vRoot(0, r.c.neg(), r.r);
+  st.push(S.eq(V, '±' + sqrtHTML(numHTML(rhs)) + (rhs.isInt() && r.c.isOne() ? '' : ' = ±' + plus.html)));
+  return { steps: st, sols: [minus, plus] };
+}
+function pq(p, v, first) {
+  const st = first.slice(), V = `<i>${v}</i>`;
+  if (!st.length) st.push(S.eq(polyHTML(p, false, v), '0'));
+  let pp = p;
+  if (!p[2].isOne()) { st[st.length - 1].op = opDiv(p[2]); pp = pscale(p, q(1).div(p[2])); st.push(S.eq(polyHTML(pp, false, v), '0')); }
+  const P_ = pp[1], Q_ = pp[0], h = P_.div(2).neg(), H = h.mul(h), D = H.sub(Q_);
+  st.push(S.text(`pq-Formel mit <i>p</i> = ${sNumHTML(P_)} und <i>q</i> = ${sNumHTML(Q_)}:`));
+  const under = `${numHTML(H)} ${Q_.isNeg() ? '+' : MINUS} ${numHTML(Q_)}`;
+  st.push(S.eq(sub12(v), `${sNumHTML(h)} ± ${sqrtHTML(under)}`));
+  if (D.isNeg()) {
+    st.push(S.eq('', `${sNumHTML(h)} ± ${sqrtHTML(sNumHTML(D))}`));
+    st.push(S.text('Unter der Wurzel steht eine negative Zahl – keine Lösung.'));
+    return { steps: st, sols: [] };
+  }
+  if (D.isZero()) { st.push(S.eq('', `${sNumHTML(h)} ± 0`)); st.push(S.eq(V, sNumHTML(h))); return { steps: st, sols: [vQ(h)] }; }
+  const r = sqrtQ(D);
+  if (r.exact) {
+    st.push(S.eq('', `${sNumHTML(h)} ± ${sqrtHTML(numHTML(D))}`));
+    st.push(S.eq('', `${sNumHTML(h)} ± ${numHTML(r.exact)}`));
+    const x1 = h.sub(r.exact), x2 = h.add(r.exact);
+    st.push(S.text(`${subI(1, v)} = ${sNumHTML(x1)}; &nbsp;${subI(2, v)} = ${sNumHTML(x2)}`));
+    return { steps: st, sols: [vQ(x1), vQ(x2)] };
+  }
+  st.push(S.eq('', `${sNumHTML(h)} ± ${sqrtHTML(numHTML(D))}`));
+  const a = vRoot(h, r.c.neg(), r.r), b = vRoot(h, r.c, r.r);
+  st.push(S.text(`${subI(1, v)} = ${a.html}; &nbsp;${subI(2, v)} = ${b.html}`));
+  return { steps: st, sols: [a, b] };
+}
+function pureCubic(p, v, first) { // a x³ + c = 0
+  const st = first.slice(), V = `<i>${v}</i>`;
+  if (!st.length) st.push(S.eq(polyHTML(p, false, v), '0'));
+  let rhs = p[0].neg();
+  if (!p[0].isZero()) st[st.length - 1].op = opAdd(rhs);
+  if (!p[3].isOne()) { st.push(S.eq((p[3].isNeg() ? MINUS : '') + monoBody(p[3], 3, false, v), sNumHTML(rhs))); st[st.length - 1].op = opDiv(p[3]); rhs = rhs.div(p[3]); }
+  st.push(S.eq(xpow(3, v), sNumHTML(rhs)));
+  const r = cbrtQ(rhs);
+  st.push(S.eq(V, sNumHTML(r))); st.push(S.text(`denn ${pNumHTML(r)}<sup>3</sup> = ${sNumHTML(rhs)}`));
+  return { steps: st, sols: [vQ(r)] };
+}
+function pure4(p, v, first) { // a x⁴ + c = 0
+  const st = first.slice(), V = `<i>${v}</i>`;
+  if (!st.length) st.push(S.eq(polyHTML(p, false, v), '0'));
+  let rhs = p[0].neg();
+  if (!p[0].isZero()) st[st.length - 1].op = opAdd(rhs);
+  if (!p[4].isOne()) { st.push(S.eq((p[4].isNeg() ? MINUS : '') + monoBody(p[4], 4, false, v), sNumHTML(rhs))); st[st.length - 1].op = opDiv(p[4]); rhs = rhs.div(p[4]); }
+  st.push(S.eq(xpow(4, v), sNumHTML(rhs)));
+  if (rhs.isNeg()) { st.push(S.text('Eine vierte Potenz ist nie negativ – keine Lösung.')); return { steps: st, sols: [] }; }
+  const r = root4Q(rhs);
+  st.push(S.eq(V, '±' + numHTML(r))); st.push(S.text(`denn ${numHTML(r)}<sup>4</sup> = ${numHTML(rhs)} und (${MINUS}${numHTML(r)})<sup>4</sup> = ${numHTML(rhs)}`));
+  return { steps: st, sols: [vQ(r.neg()), vQ(r)] };
+}
+function subst(p, v, first) { // a x⁴ + b x² + c = 0
+  const st = first.slice();
+  if (!st.length) st.push(S.eq(polyHTML(p, false, v), '0'));
+  const z = [p[0], p[2], p[4]];
+  st.push(S.text(`Substitution: <i>z</i> = ${xpow(2, v)}`));
+  const rz = solvePoly(z, 'z');
+  st.push(...rz.steps);
+  if (!rz.sols.length) { st.push(S.text('Also hat auch die ursprüngliche Gleichung keine Lösung.')); return { steps: st, sols: [] }; }
+  st.push(S.text('Rücksubstitution:'));
+  const branches = [], sols = [];
+  for (const zv of rz.sols.slice().sort(byV)) {
+    const zq = Q.of(zv.v); // z-Werte sind hier rational
+    const b = [S.eq(xpow(2, v), sNumHTML(zq))];
+    const r = finishSquare(zq, v, b);
+    branches.push(r.steps); sols.push(...r.sols);
+  }
+  st.push(S.branches(branches, '', 'oder'));
+  return { steps: st, sols };
+}
+
+// ================================================================
+//  Teil 1 – Ableiten ganzrationaler Funktionen
+// ================================================================
+const PRIME = ['', '′', '″', '‴'];
+const fName = (k, n = 'f') => `<i>${n}</i>${PRIME[k]}(<i>x</i>)`;
+
+function randPoly(deg, nTerms, lo = -9, hi = 9) {
+  const p = Array(deg + 1).fill(0).map(() => q(0));
+  p[deg] = q(nz(lo, hi));
+  const others = pickN([...Array(deg).keys()], Math.min(nTerms - 1, deg));
+  for (const d of others) p[d] = q(nz(lo, hi));
+  return ptrim(p);
+}
+// Ableitung in „Produktform“: 2·3x² − 5·2x + 4
+function derivProductHTML(p, dec) {
+  const it = [];
+  for (let i = p.length - 1; i >= 1; i--) {
+    const c = p[i]; if (c.isZero()) continue;
+    let body;
+    if (i === 1) body = numHTML(c, dec);
+    else if (c.abs().isOne()) body = i + xpow(i - 1);
+    else body = numHTML(c, dec) + '·' + i + xpow(i - 1);
+    it.push({ neg: c.isNeg(), body });
+  }
+  return it.length ? joinSigned(it) : '';
+}
+function derivSteps(p, k, dec, name = 'f') { // Zeilen für p^(k)
+  const st = [];
+  let cur = p;
+  for (let j = 1; j <= k; j++) {
+    const d = pderiv(cur), pf = derivProductHTML(cur, dec), res = polyHTML(d, dec);
+    st.push(S.eq(fName(j, name), pf || '0'));
+    if (pf && pf !== res) st.push(S.eq('', res));
+    cur = d;
+  }
+  return st;
+}
+const RULE_NOTE = 'Potenzregel (<i>x</i><sup><i>n</i></sup>)′ = <i>n</i>·<i>x</i><sup><i>n</i>−1</sup>, Faktor- und Summenregel; konstante Summanden fallen weg.';
+function fnTask1(p, k, html, extra = {}) {
+  const d = (() => { let c = p; for (let j = 0; j < k; j++) c = pderiv(c); return c; })();
+  const hints = [];
+  if (k === 1 && !p[0].isZero()) hints.push({ fn: x => peval(d, x) + p[0].val(), msg: 'Konstante Summanden fallen beim Ableiten weg.' });
+  if (k >= 2) {
+    let c = p; for (let j = 1; j < k; j++) { c = pderiv(c); const cc = c; const jj = j; hints.push({ fn: x => peval(cc, x), msg: `Das ist erst die ${jj === 1 ? 'erste' : 'zweite'} Ableitung.` }); }
+  }
+  return {
+    mode: 'fn', kb: 'fn1', poly: true, prompt: extra.prompt || (k === 1 ? 'Bestimme die Ableitung.' : `Bestimme die ${k === 2 ? 'zweite' : 'dritte'} Ableitung.`),
+    html, label: fName(k) + ' =', ref: x => peval(d, x), canon: polyText(d, extra.dec), sol: polyHTML(d, extra.dec),
+    steps: [S.text(RULE_NOTE), ...(extra.pre || []), ...derivSteps(p, k, extra.dec)], hints: [...(extra.hints || []), ...hints],
+  };
+}
+
+const A1_LEVELS = [
+  { id: 1, title: 'Potenzregel', ex: `5${xpow(3)} → 15${xpow(2)}` },
+  { id: 2, title: 'Summen- und Faktorregel', ex: `2${xpow(3)} − 4${X} + 1` },
+  { id: 3, title: 'Brüche und Kommazahlen', ex: `${frHTML(1, 3)}${xpow(3)} − 0,5${xpow(2)}` },
+  { id: 4, title: 'Zweite und dritte Ableitung', ex: `<i>f</i>″(<i>x</i>), <i>f</i>‴(<i>x</i>)` },
+  { id: 5, title: 'Erst ausmultiplizieren', ex: `${xpow(2)}·(${X} − 3)` },
+  { id: 6, title: 'Steigung an einer Stelle', ex: `<i>f</i>′(2) = ?` },
+];
+function makeA1(level) {
+  switch (level) {
+    case 1: {
+      const n = pick([0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7]);
+      const c = chance(0.15) ? pick([1, -1]) : nz(-9, 9);
+      const p = Array(n + 1).fill(0).map(() => q(0)); p[n] = q(c);
+      const t = fnTask1(p, 1, `${fName(0)} = ${polyHTML(p)}`);
+      if (n === 0) t.steps = [S.text('Eine Konstante hat überall die Steigung 0.'), S.eq(fName(1), '0')];
+      return t;
+    }
+    case 2: {
+      const deg = pick([2, 3, 3, 4, 4, 5]);
+      const p = randPoly(deg, rnd(2, Math.min(4, deg + 1)));
+      return fnTask1(p, 1, `${fName(0)} = ${polyHTML(p)}`);
+    }
+    case 3: {
+      const deg = pick([2, 3, 3, 4, 4, 5, 6]);
+      const dec = chance(0.5);
+      const nice = [1, 2, 3, -1, -2, 1, 1];
+      const p = Array(deg + 1).fill(0).map(() => q(0));
+      // Leitkoeffizient: meist so, dass die Ableitung schön wird (k/n)
+      p[deg] = chance(0.65) ? q(pick(nice), deg) : Q.of(pick(dec ? [0.5, -0.5, 1.5, 0.25, -2.5, 0.2] : [[1, 2], [-1, 2], [3, 2], [2, 3], [-3, 4], [1, 4]].map(a => q(a[0], a[1])))).abs().mul(chance(0.25) ? -1 : 1);
+      const others = pickN([...Array(deg).keys()], rnd(1, Math.min(3, deg)));
+      for (const d of others) p[d] = chance(0.5) ? q(nz(-9, 9)) : (dec ? Q.of(pick([0.5, -0.5, 1.5, -1.5, 2.5, 0.25, -0.75])) : pick([q(1, 2), q(-1, 2), q(3, 2), q(1, 3), q(-2, 3), q(5, 2), q(-1, 4)]));
+      if (p[deg].isInt()) p[deg] = dec ? q(1, 2) : q(1, deg);
+      return fnTask1(ptrim(p), 1, `${fName(0)} = ${polyHTML(p, dec)}`, { dec });
+    }
+    case 4: {
+      const k = chance(0.7) ? 2 : 3;
+      const deg = k === 2 ? pick([3, 4, 4, 5]) : pick([4, 5]);
+      const p = randPoly(deg, rnd(3, Math.min(5, deg + 1)));
+      return fnTask1(p, k, `${fName(0)} = ${polyHTML(p)}`);
+    }
+    case 5: return makeA1Factored();
+    case 6: {
+      const p = randPoly(pick([2, 3, 3, 3]), rnd(2, 4), -6, 6);
+      const a = nz(-3, 3), d = pderiv(p), val = pevalQ(d, a);
+      const asM = chance(0.4);
+      const subst = (() => { // 6·(−1)² − 10·(−1) + 4
+        const it = []; for (let i = d.length - 1; i >= 0; i--) { const c = d[i]; if (c.isZero()) continue;
+          const body = i === 0 ? numHTML(c) : (c.abs().isOne() ? '' : numHTML(c) + '·') + pNumHTML(a) + (i > 1 ? `<sup>${i}</sup>` : '');
+          it.push({ neg: c.isNeg(), body }); }
+        return joinSigned(it); })();
+      const vals = (() => { const it = []; for (let i = d.length - 1; i >= 0; i--) { const c = d[i]; if (c.isZero()) continue; const v = c.mul(pevalQ(P(0, 1), a).val() ** i); it.push({ neg: v.isNeg(), body: numHTML(v) }); } return joinSigned(it); })();
+      const label = asM ? '<i>m</i> =' : `<i>f</i>′(${sNumHTML(a)}) =`;
+      const steps = [S.text(RULE_NOTE), ...derivSteps(p, 1, false),
+        S.eq(`<i>f</i>′(${sNumHTML(a)})`, subst), S.eq('', vals), S.eq('', sNumHTML(val))];
+      if (vals === sNumHTML(val)) steps.splice(steps.length - 1, 1);
+      if (asM) steps.push(S.text(`Die Steigung des Graphen an der Stelle <i>x</i> = ${sNumHTML(a)} ist <i>m</i> = ${sNumHTML(val)}.`));
+      return {
+        mode: 'num', kb: 'num', prompt: asM ? `Bestimme die Steigung <i>m</i> des Graphen von <i>f</i> an der Stelle <i>x</i> = ${sNumHTML(a)}.` : `Bestimme <i>f</i>′(${sNumHTML(a)}).`,
+        html: `${fName(0)} = ${polyHTML(p)}`, label, num: val.val(), canon: qText(val), sol: sNumHTML(val), steps,
+        hints: [{ num: pevalQ(p, a).val(), msg: `Das ist der Funktionswert <i>f</i>(${sNumHTML(a)}). Gesucht ist die Steigung, also erst ableiten.` }],
+      };
+    }
+  }
+}
+function makeA1Factored() {
+  const lin = () => P(nz(-6, 6), pick([1, 1, 1, 2, -1, 3]));
+  const v = rnd(1, 4);
+  let html, p, wrongFn = null, note = '';
+  if (v === 1) { // k·x^m·(R)
+    const m = pick([1, 1, 2, 2, 3]), k = pick([1, 1, 1, 2, -1, 3, -2]);
+    const R = chance(0.6) ? lin() : randPoly(2, rnd(2, 3), -5, 5);
+    const pre = Array(m + 1).fill(0).map(() => q(0)); pre[m] = q(k);
+    html = (k < 0 ? MINUS : '') + monoBody(q(k), m) + '·' + polyFactorHTML(R);
+    p = pmul(pre, R);
+    const dPre = pderiv(pre), dR = pderiv(R); wrongFn = x => peval(dPre, x) * peval(dR, x);
+  } else if (v === 2) { // (ax+b)²
+    const L = P(nz(-5, 5), pick([1, 1, 2, 3, -1]));
+    html = `(${polyHTML(L)})<sup>2</sup>`; p = pmul(L, L); note = 'binomische Formel';
+    wrongFn = x => 2 * peval(L, x); // nur „außen“ abgeleitet
+  } else if (v === 3) { // (ax+b)(cx+d)
+    const A = lin(), B = lin();
+    html = `(${polyHTML(A)})·(${polyHTML(B)})`; p = pmul(A, B);
+    wrongFn = x => peval(pderiv(A), x) * peval(pderiv(B), x);
+  } else { // (x² + a)(x + b)
+    const A = P(nz(-5, 5), 0, 1), B = P(nz(-5, 5), 1);
+    html = `(${polyHTML(A)})·(${polyHTML(B)})`; p = pmul(A, B);
+    wrongFn = x => peval(pderiv(A), x) * peval(pderiv(B), x);
+  }
+  const pre = [S.text('Erst ausmultiplizieren' + (note ? ` (${note})` : '') + ':'), S.eq(fName(0), html), S.eq('', polyHTML(p))];
+  const t = fnTask1(p, 1, `${fName(0)} = ${html}`, { pre, hints: [{ fn: wrongFn, msg: 'Ein Produkt darf man nicht einfach faktorweise ableiten. Multipliziere zuerst aus.' }] });
+  t.steps = [...pre, S.text(RULE_NOTE), ...derivSteps(p, 1, false)];
+  return t;
+}
+
+// ================================================================
+//  Teil 2 – Ableiten mit e-Funktion (Ketten- und Produktregel)
+// ================================================================
+// f(x) = Σ P_i(x)·e^(a_i·x + b_i) + poly(x)
+const EF = (ex, poly = P(0), polyFirst = false) => ({ ex: ex.map(t => ({ P: ptrim(t.P), a: Q.of(t.a), b: Q.of(t.b || 0) })), poly: ptrim(poly), polyFirst });
+const efEval = (f, x) => f.ex.reduce((s, t) => s + peval(t.P, x) * Math.exp(t.a.val() * x + t.b.val()), 0) + peval(f.poly, x);
+function efDeriv(f, inner = true) {
+  return EF(f.ex.map(t => ({ P: padd(pderiv(t.P), pscale(t.P, inner ? t.a : q(1))), a: t.a, b: t.b })).filter(t => !pzero(t.P)), pderiv(f.poly), f.polyFirst);
+}
+const expHTML = (a, b) => `e<sup>${polyHTML([Q.of(b), Q.of(a)], true)}</sup>`;
+const expText = (a, b) => `e^{${polyText([Q.of(b), Q.of(a)], true)}}`;
+function exItem(t) { // {neg, body}
+  const E = expHTML(t.a, t.b), n = polyTermCount(t.P);
+  if (pconst(t.P)) { const c = t.P[0]; return { neg: c.isNeg(), body: (c.abs().isOne() ? '' : numHTML(c, true)) + E }; }
+  if (n === 1) { const d = pdeg(t.P), c = t.P[d]; return { neg: c.isNeg(), body: monoBody(c, d, true) + '·' + E }; }
+  return { neg: false, body: `(${polyHTML(t.P, true)})·${E}` };
+}
+function exItemText(t) {
+  const E = expText(t.a, t.b), n = polyTermCount(t.P);
+  if (pconst(t.P)) { const c = t.P[0]; return { neg: c.isNeg(), body: (c.abs().isOne() ? '' : qText(c.abs(), true)) + E }; }
+  if (n === 1) { const d = pdeg(t.P); return { neg: t.P[d].isNeg(), body: polyText(pscale(t.P, t.P[d].isNeg() ? -1 : 1), true) + E }; }
+  return { neg: false, body: `(${polyText(t.P, true)})${E}` };
+}
+function efItems(f, itemFn, polyFn) {
+  const ex = f.ex.map(itemFn), po = polyFn(f.poly);
+  return f.polyFirst ? [...po, ...ex] : [...ex, ...po];
+}
+const efHTML = f => joinSigned(efItems(f, exItem, p => polyItems(p, true)));
+function efText(f) {
+  const items = efItems(f, exItemText, p => { const it = []; for (let i = p.length - 1; i >= 0; i--) if (!p[i].isZero()) it.push({ neg: p[i].isNeg(), body: polyText(pscale(P(...Array(i).fill(0), 1), p[i].abs()), true) }); return it; });
+  if (!items.length) return '0';
+  return items.map((it, i) => (it.neg ? '-' : i ? '+' : '') + it.body).join('');
+}
+
+// ---------- Lösungsweg ----------
+const CHAIN_NOTE = 'Kettenregel: (e<sup><i>a</i><i>x</i>+<i>b</i></sup>)′ = e<sup><i>a</i><i>x</i>+<i>b</i></sup>·<i>a</i> &nbsp;(innere Ableitung)';
+const E_NOTE = '(e<sup><i>x</i></sup>)′ = e<sup><i>x</i></sup>';
+function chainItem(t) { // Ableitung eines Terms c·e^(ax+b) in Produktform
+  const c = t.P[0], E = expHTML(t.a, t.b), simple = t.a.isOne() && t.b.isZero();
+  if (simple) return { neg: c.isNeg(), body: (c.abs().isOne() ? '' : numHTML(c, true)) + E };
+  return { neg: c.isNeg(), body: (c.abs().isOne() ? '' : numHTML(c, true) + '·') + E + '·' + pNumHTML(t.a, true) };
+}
+function efSteps(f, k = 1) { // Zeilen für die k-te Ableitung (k = 1 oder 2)
+  const label = fName(1), st = [];
+  const d = efDeriv(f);
+  if (f.ex.length === 1 && !pconst(f.ex[0].P) && pzero(f.poly)) {
+    const t = f.ex[0], E = expHTML(t.a, t.b), simple = t.a.isOne() && t.b.isZero(), dP = pderiv(t.P);
+    st.push(S.text('Produktregel: (<i>u</i>·<i>v</i>)′ = <i>u</i>′·<i>v</i> + <i>u</i>·<i>v</i>′' + (simple ? '' : ', für <i>v</i>′ die Kettenregel')));
+    st.push(S.grid([
+      [`<i>u</i>(<i>x</i>) = ${polyHTML(t.P, true)}`, `<i>u</i>′(<i>x</i>) = ${polyHTML(dP, true)}`],
+      [`<i>v</i>(<i>x</i>) = ${E}`, `<i>v</i>′(<i>x</i>) = ${simple ? E : sNumHTML(t.a, true) + E}`]]));
+    const vPrime = simple ? E : pNumHTML(t.a, true) + '·' + E; // nur für die Anzeige
+    const left = (pconst(dP) ? numHTML(dP[0], true) : polyFactorHTML(dP, true)) + '·' + E;
+    const leftNeg = pconst(dP) && dP[0].isNeg();
+    const uF = polyTermCount(t.P) > 1 || t.P[pdeg(t.P)].isNeg() ? `(${polyHTML(t.P, true)})` : polyHTML(t.P, true);
+    st.push(S.eq(label, `${leftNeg ? MINUS : ''}${left} + ${uF}·${simple ? E : pNumHTML(t.a, true) + '·' + E}`));
+    const aP = pscale(t.P, t.a);
+    const raw = joinSigned([...polyItems(dP, true), ...polyItems(aP, true)]);
+    st.push(S.eq('', `(${raw})·${E}`, '', `${E} ausklammern`));
+    const res = d.ex[0].P;
+    const fin = polyTermCount(res) > 1 ? `(${polyHTML(res, true)})·${E}` : exItem(d.ex[0]).neg ? MINUS + exItem(d.ex[0]).body : exItem(d.ex[0]).body;
+    if (fin !== `(${raw})·${E}`) st.push(S.eq('', fin));
+    void vPrime;
+  } else {
+    const usesChain = f.ex.some(t => !(t.a.isOne() && t.b.isZero()));
+    st.push(S.text(usesChain ? CHAIN_NOTE : E_NOTE + '; Potenz-, Faktor- und Summenregel'));
+    const ex = f.ex.map(chainItem), po = [];
+    const pf = derivProductHTML(f.poly, true);
+    const exS = ex.length ? joinSigned(ex) : '';
+    const prod = f.polyFirst ? [pf, exS] : [exS, pf];
+    let line = prod.filter(Boolean).map((s, i) => i && !s.startsWith(MINUS) ? ' + ' + s : i ? ` ${MINUS} ` + s.slice(1) : s).join('');
+    st.push(S.eq(label, line || '0'));
+    const fin = efHTML(d);
+    if (fin !== line) st.push(S.eq('', fin));
+    void po;
+  }
+  if (k === 2) {
+    st.push(S.text('Jetzt noch einmal ableiten:'));
+    const s2 = efSteps(d, 1);
+    s2.forEach(r => { if (r.k === 'eq' && r.l === fName(1)) r.l = fName(2); });
+    st.push(...s2.filter(r => !(r.k === 'text' && r.html === CHAIN_NOTE && st.some(x => x.html === CHAIN_NOTE))));
+  }
+  return st;
+}
+function fnTask2(f, k, extra = {}) {
+  let d = f; for (let j = 0; j < k; j++) d = efDeriv(d);
+  const hints = [];
+  if (k === 1 && f.ex.some(t => !(t.a.isOne()))) { const w = efDeriv(f, false); hints.push({ fn: x => efEval(w, x), msg: 'Die innere Ableitung fehlt (Kettenregel): (e<sup><i>a</i><i>x</i>+<i>b</i></sup>)′ = e<sup><i>a</i><i>x</i>+<i>b</i></sup>·<i>a</i>.' }); }
+  if (k === 1 && f.ex.some(t => !pconst(t.P))) {
+    const w = EF(f.ex.map(t => ({ P: pscale(pderiv(t.P), t.a), a: t.a, b: t.b })), pderiv(f.poly));
+    hints.push({ fn: x => efEval(w, x), msg: 'Ein Produkt leitet man mit der Produktregel ab: (<i>u</i>·<i>v</i>)′ = <i>u</i>′·<i>v</i> + <i>u</i>·<i>v</i>′.' });
+  }
+  if (k === 2) { const d1 = efDeriv(f); hints.push({ fn: x => efEval(d1, x), msg: 'Das ist erst die erste Ableitung.' }); }
+  return {
+    mode: 'fn', kb: 'fn2', prompt: k === 1 ? 'Bestimme die Ableitung.' : 'Bestimme die zweite Ableitung.',
+    html: `${fName(0)} = ${efHTML(f)}`, label: fName(k) + ' =', ref: x => efEval(d, x), canon: efText(d), sol: efHTML(d),
+    steps: efSteps(f, k), hints, ...extra,
+  };
+}
+
+const A2_LEVELS = [
+  { id: 1, title: 'e-Funktion', ex: `3e<sup>${X}</sup> + ${xpow(2)}` },
+  { id: 2, title: 'Kettenregel', ex: `e<sup>2${X} − 1</sup>` },
+  { id: 3, title: 'Produktregel', ex: `${X}·e<sup>${X}</sup>` },
+  { id: 4, title: 'Produkt- und Kettenregel', ex: `(2${X} − 1)·e<sup>0,5${X}</sup>` },
+  { id: 5, title: 'Zweite Ableitung', ex: `<i>f</i>″(<i>x</i>)` },
+  { id: 6, title: 'Gemischt', ex: 'alle Regeln' },
+];
+const A_LIST = [1, -1, 2, -2, 3, -3, 0.5, -0.5, 0.2, -0.1, 4];
+const smallPoly = () => randPoly(pick([1, 2, 2, 3]), rnd(1, 2), -6, 6);
+function efL1() {
+  const c = chance(0.15) ? pick([1, -1]) : nz(-6, 6);
+  const withPoly = chance(0.75);
+  return EF([{ P: P(c), a: 1, b: 0 }], withPoly ? smallPoly() : P(0), chance(0.4));
+}
+function efL2() {
+  const a = pick(A_LIST.filter(v => v !== 1)), b = chance(0.6) ? 0 : nz(-3, 3);
+  const c = chance(0.2) ? 1 : nz(-6, 6);
+  const ex = [{ P: P(c), a, b }];
+  if (chance(0.25)) ex.push({ P: P(nz(-4, 4)), a: pick([1, -1, 2]), b: 0 });
+  return EF(ex, chance(0.3) ? randPoly(pick([1, 2]), 1, -5, 5) : P(0), chance(0.3));
+}
+function randLinOrQuad() {
+  return pick([
+    () => P(0, 1), () => P(0, nz(-4, 4)), () => P(nz(-5, 5), pick([1, 1, 2, -1, 3])), () => P(nz(-5, 5), pick([1, 2, -1, -2])),
+    () => P(0, 0, 1), () => P(nz(-5, 5), 0, 1), () => P(0, nz(-4, 4), 1), () => P(nz(-4, 4), nz(-3, 3), pick([1, -1])),
+  ])();
+}
+const efL3 = () => EF([{ P: randLinOrQuad(), a: 1, b: 0 }]);
+function efL4() {
+  const a = pick([-1, -1, 2, -2, 0.5, -0.5, 3]), b = chance(0.8) ? 0 : nz(-2, 2);
+  return EF([{ P: randLinOrQuad(), a, b }]);
+}
+const A2_MAKERS = { 1: efL1, 2: efL2, 3: efL3, 4: efL4 };
+function makeA2(level) {
+  if (level <= 4) return fnTask2(A2_MAKERS[level](), 1);
+  if (level === 5) {
+    const f = pick([efL1, efL2, efL2, efL3, efL3, efL4])();
+    if (f.ex.length > 1) f.ex.length = 1;
+    if (!pconst(f.ex[0].P)) f.poly = P(0);
+    return fnTask2(f, 2);
+  }
+  // Gemischt: auch zwei e-Terme
+  if (chance(0.25)) {
+    const a1 = pick([1, 2, -1, 0.5]), a2 = pick([-1, -2, 3, -0.5].filter(v => v !== a1));
+    return fnTask2(EF([{ P: P(nz(-5, 5)), a: a1, b: 0 }, { P: P(nz(-5, 5)), a: a2, b: 0 }], chance(0.3) ? P(0, nz(-4, 4)) : P(0)), 1);
+  }
+  return fnTask2(A2_MAKERS[pick([1, 2, 3, 4, 4])](), 1);
+}
+
+// ================================================================
+//  Gleichungen lösen – Teil 1 (ganzrational) und Teil 2 (e und ln)
+// ================================================================
+function setTask(html, sols, steps, extra = {}) {
+  return { mode: 'set', kb: extra.kb || 'set1', prompt: extra.prompt || 'Bestimme die Lösungsmenge.', html, label: '<i>L</i> =',
+    sols: sols.map(s => s.v), solsExact: sols, canon: setText(sols), sol: setHTML(sols), steps: [...steps, S.res(setHTML(sols))], ...extra };
+}
+const NONSQ = [2, 3, 5, 6, 7, 8, 10, 11, 12, 13];
+const G1_LEVELS = [
+  { id: 1, title: 'Potenzgleichungen', ex: `2${xpow(2)} − 18 = 0` },
+  { id: 2, title: 'Ausklammern', ex: `${xpow(3)} − 4${X} = 0` },
+  { id: 3, title: 'pq-Formel', ex: `${xpow(2)} − 2${X} − 8 = 0` },
+  { id: 4, title: 'Ausklammern und pq-Formel', ex: `${xpow(3)} − ${xpow(2)} − 6${X} = 0` },
+  { id: 5, title: 'Substitution', ex: `${xpow(4)} − 13${xpow(2)} + 36 = 0` },
+  { id: 6, title: 'Nullstellen von <i>f</i> und <i>f</i>′', ex: `<i>f</i>′(<i>x</i>) = 0` },
+];
+function quadFromCase() { // normiertes x² + px + q mit schöner Lösung
+  const r = Math.random();
+  if (r < 0.6) { let a, b; do { a = rnd(-7, 7); b = rnd(-7, 7); } while (a === 0 || b === 0 || a === -b); return fromRoots(1, [a, b]); }
+  if (r < 0.7) { const a = nz(-6, 6); return fromRoots(1, [a, a]); }
+  if (r < 0.8) { const h = nz(-4, 4), D = rnd(1, 9); return P(h * h + D, -2 * h, 1); } // keine Lösung
+  const m = nz(-4, 4), d = pick(NONSQ.filter(v => v !== 8 && v !== 12)); return P(m * m - d, -2 * m, 1); // m ± √d
+}
+function makeG1(level) {
+  switch (level) {
+    case 1: {
+      const t = rnd(1, 6);
+      if (t <= 2) { // a x² + c = 0 bzw. a x² = d
+        const a = pick([1, 1, 2, 3, 4, -1, 5]);
+        const rhs = t === 1 ? q(rnd(1, 9) ** 2) : q(pick(NONSQ));
+        const neg = chance(0.12);
+        const rr = neg ? rhs.neg() : rhs; // x² = rr
+        const p = P(rr.neg().mul(a), 0, a);
+        if (chance(0.4)) { // Form a·x² = d
+          const st = [S.eq(polyHTML(P(0, 0, a)), sNumHTML(rr.mul(a)))];
+          if (a !== 1) { st[0].op = opDiv(q(a)); st.push(S.eq(xpow(2), sNumHTML(rr))); }
+          const r = finishSquare(rr, 'x', st);
+          return setTask(`${polyHTML(P(0, 0, a))} = ${sNumHTML(rr.mul(a))}`, r.sols, r.steps, { eqFn: x => peval(p, x) });
+        }
+        const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) });
+      }
+      if (t <= 4) { const k = nz(-4, 4), a = pick([1, 1, 2, -1]); const p = P(-a * k ** 3, 0, 0, a); const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) }); }
+      if (t === 5) { const k = pick([1, 2, 2, 3]), a = pick([1, 1, 2]); const p = P(-a * k ** 4, 0, 0, 0, a); const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) }); }
+      const p = P(rnd(1, 9), 0, pick([1, 2])); const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) });
+    }
+    case 2: {
+      const t = rnd(1, 4);
+      let p;
+      if (t === 1) { const a = pick([1, 2, 3, -1, 4]), r = nz(-8, 8); p = P(0, -a * r, a); if (chance(0.3)) p = P(0, nz(-9, 9), pick([2, 3, 4, 5])); }
+      else if (t === 2) { const a = pick([1, 2, -1, 3]), r = nz(-6, 6); p = P(0, 0, -a * r, a); }
+      else if (t === 3) { const a = pick([1, 1, 2, -1]); const rr = chance(0.6) ? rnd(1, 7) ** 2 : chance(0.5) ? pick(NONSQ) : -rnd(1, 9); p = P(0, -a * rr, 0, a); }
+      else { const a = pick([1, 2]), r = nz(-5, 5); p = P(0, 0, 0, -a * r, a); }
+      const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) });
+    }
+    case 3: {
+      const k = chance(0.6) ? 1 : pick([2, -1, 3, -2, 4]);
+      let p = pscale(quadFromCase(), k);
+      if (p.some(c => !c.isInt())) p = quadFromCase();
+      const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) });
+    }
+    case 4: {
+      const m = chance(0.7) ? 1 : 2, k = chance(0.7) ? 1 : pick([2, -1, 3]);
+      let qd = quadFromCase(); if (qd[0].isZero()) qd = fromRoots(1, [2, -3]);
+      const p = pmul(Array(m + 1).fill(0).map((_, i) => q(i === m ? k : 0)), qd);
+      const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) });
+    }
+    case 5: {
+      const sq = [1, 4, 9, 16, 25], z1 = pick(sq);
+      const z2 = chance(0.6) ? pick(sq.filter(v => v !== z1)) : chance(0.5) ? -pick([1, 2, 3, 4, 5, 9]) : pick([2, 3, 5]);
+      const k = chance(0.75) ? 1 : pick([2, -1]);
+      const p = pscale(P(z1 * z2, 0, -(z1 + z2), 0, 1), k);
+      const r = solvePoly(p); return setTask(`${polyHTML(p)} = 0`, r.sols, r.steps, { eqFn: x => peval(p, x) });
+    }
+    case 6: {
+      if (chance(0.5)) { // f(x) = 0 mit beliebigem Verfahren
+        const t = makeG1(pick([1, 2, 3, 4, 5]));
+        if (/ = 0$/.test(t.html)) { t.html = `<i>f</i>(<i>x</i>) = ${t.html.replace(/ = 0$/, '')}`; t.prompt = 'Bestimme die Nullstellen von <i>f</i>.'; }
+        return t;
+      }
+      return fPrimeZeros();
+    }
+  }
+}
+// Nullstellen von f′ für eine ganzrationale Funktion f
+function fPrimeZeros() {
+  let f;
+  if (chance(0.75)) { // f′ quadratisch
+    let r1, r2, k; do { r1 = rnd(-5, 5); r2 = rnd(-5, 5); k = pick([1, 1, 2, -1, -2]); } while (r1 === r2 || ((r1 + r2) % 2 && k % 2));
+    const d = pscale(fromRoots(1, [r1, r2]), 3 * k); // f′(x) = 3k(x − r1)(x − r2)
+    f = padd(pint(d), P(nz(-9, 9)));
+    if (chance(0.25)) { const h = nz(-3, 3); const d2 = pscale(fromRoots(1, [h, h]), 3 * k); f = padd(pint(d2), P(rnd(-5, 5))); }
+  } else { // f′ = 4x³ + c·x → Ausklammern
+    const a = pick([1, 1, -1]), rr = pick([1, 4, 9, -1, -4]);
+    f = padd(pint(pscale(P(0, -4 * rr, 0, 4), a)), P(rnd(-5, 5)));
+  }
+  const d = pderiv(f);
+  const steps = [S.text(RULE_NOTE), ...derivSteps(f, 1, false), S.text('Nullstellen von <i>f</i>′: Setze <i>f</i>′(<i>x</i>) = 0.')];
+  const r = solvePoly(d);
+  steps.push(...r.steps);
+  return setTask(`${fName(0)} = ${polyHTML(f)}`, r.sols, steps, { prompt: 'Bestimme die Nullstellen von <i>f</i>′.', eqFn: x => peval(d, x) });
+}
+
+// ---------- Teil 2: e und ln ----------
+const lnH = c => `<span class="fn">ln</span>(${c})`;
+// exakter Wert (ln(c) − b)/a, c > 0 ganzzahlig
+function vLn(c, a, b) {
+  a = Q.of(a); b = Q.of(b);
+  if (c === 1) return vQ(b.neg().div(a));
+  const v = (Math.log(c) - b.val()) / a.val();
+  const L = lnH(c), LT = `ln(${c})`;
+  let html, text;
+  const inv = q(1).div(a); // x = inv·ln(c) − inv·b
+  if (a.abs().isOne() || !inv.isInt()) {
+    if (a.abs().isOne()) {
+      const s = a.isNeg() ? -1 : 1; // x = s·(ln c − b)
+      const cst = b.neg().mul(s);
+      html = (s < 0 ? MINUS : '') + L + (cst.isZero() ? '' : (cst.isNeg() ? ` ${MINUS} ` : ' + ') + numHTML(cst, true));
+      text = (s < 0 ? '-' : '') + LT + (cst.isZero() ? '' : (cst.isNeg() ? '-' : '+') + qText(cst.abs(), true));
+    } else { // a ganzzahlig, |a| ≥ 2: Bruch
+      const num = b.isZero() ? L : `${L} ${b.isNeg() ? '+' : MINUS} ${numHTML(b, true)}`;
+      const numT = b.isZero() ? LT : `${LT}${b.isNeg() ? '+' : '-'}${qText(b.abs(), true)}`;
+      html = (a.isNeg() ? MINUS : '') + frHTML(num, numHTML(a)); text = (a.isNeg() ? '-' : '') + `\\frac{${numT}}{${a.abs().n}}`;
+    }
+  } else { // a = ±1/k → x = k·ln(c) − k·b
+    const k = inv, cst = inv.mul(b).neg();
+    html = (k.isNeg() ? MINUS : '') + numHTML(k) + '·' + L + (cst.isZero() ? '' : (cst.isNeg() ? ` ${MINUS} ` : ' + ') + numHTML(cst, true));
+    text = (k.isNeg() ? '-' : '') + k.abs().n + LT + (cst.isZero() ? '' : (cst.isNeg() ? '-' : '+') + qText(cst.abs(), true));
+  }
+  return { v, html, text };
+}
+const G2_LEVELS = [
+  { id: 1, title: 'e<sup><i>x</i></sup> = <i>c</i>', ex: `2e<sup>${X}</sup> = 6` },
+  { id: 2, title: 'e hoch linearer Term', ex: `e<sup>2${X} − 1</sup> = 5` },
+  { id: 3, title: 'Satz vom Nullprodukt', ex: `(${X} − 2)·e<sup>${X}</sup> = 0` },
+  { id: 4, title: 'e ausklammern', ex: `e<sup>2${X}</sup> − 3e<sup>${X}</sup> = 0` },
+  { id: 5, title: 'Nullstellen von <i>f</i>′', ex: `<i>f</i>′(<i>x</i>) = 0` },
+];
+const E_POS = 'e hoch etwas ist immer positiv';
+// löst k·e^(ax+b) = rhs; firstRow zeigt diese Gleichung (oder eine gleichwertige Form)
+function solveExpEq(k, a, b, rhs, firstRow) {
+  k = Q.of(k); a = Q.of(a); b = Q.of(b); rhs = Q.of(rhs);
+  const E = expHTML(a, b), st = [firstRow];
+  const c = rhs.div(k);
+  if (!k.isOne()) { st[st.length - 1].op = opDiv(k, true); st.push(S.eq(E, sNumHTML(c, true))); }
+  if (c.isNeg() || c.isZero()) { st.push(S.text(`${E_POS} – keine Lösung.`)); return { steps: st, sols: [] }; }
+  st[st.length - 1].op = '| ln';
+  const inner = polyHTML([b, a], true), one = c.isOne();
+  const L = one ? '0' : lnH(c.n);
+  st.push(S.eq(inner, L, '', one ? `${lnH(1)} = 0` : ''));
+  const sol = one ? vQ(b.neg().div(a)) : vLn(c.n, a, b);
+  if (a.isOne() && b.isZero()) return { steps: st, sols: [sol] };
+  if (!b.isZero()) {
+    st[st.length - 1].op = opAdd(b.neg(), true);
+    const rhs2 = one ? sNumHTML(b.neg(), true) : `${L} ${b.isNeg() ? '+' : MINUS} ${numHTML(b, true)}`;
+    if (a.isOne()) { st.push(S.eq(X, rhs2)); return { steps: st, sols: [sol] }; }
+    st.push(S.eq((a.isNeg() ? MINUS : '') + monoBody(a, 1, true), rhs2));
+  }
+  st[st.length - 1].op = opDiv(a, true);
+  st.push(S.eq(X, sol.html));
+  return { steps: st, sols: [sol] };
+}
+function makeG2(level) {
+  switch (level) {
+    case 1: {
+      const k = chance(0.5) ? 1 : nz(-4, 4), c = pick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 2, 3, 5]);
+      const cc = chance(0.12) ? -c : c, m = chance(0.5) ? 0 : nz(-9, 9);
+      const kE = (k === 1 ? '' : k === -1 ? MINUS : sNumHTML(q(k))) + expHTML(1, 0);
+      const lhs = kE + (m ? (m < 0 ? ` ${MINUS} ${-m}` : ` + ${m}`) : ''), rhs = k * cc + m;
+      const rows = [S.eq(lhs, sNumHTML(q(rhs)))];
+      if (m) { rows[0].op = opAdd(q(-m)); rows.push(S.eq(kE, sNumHTML(q(k * cc)))); }
+      const r = solveExpEq(k, 1, 0, k * cc, rows.pop());
+      return setTask(`${lhs} = ${sNumHTML(q(rhs))}`, r.sols, [...rows, ...r.steps], { kb: 'set2', eqFn: x => k * Math.exp(x) + m - rhs });
+    }
+    case 2: {
+      const a = pick([2, 2, 3, -1, -2, 0.5, -0.5, 0.25]), b = chance(0.5) ? 0 : nz(-3, 3);
+      const k = chance(0.6) ? 1 : pick([2, 3, 4, 5]);
+      const c = chance(0.15) ? 1 : pick([2, 3, 4, 5, 6, 7, 8, 10]);
+      const lhs = (k === 1 ? '' : k) + expHTML(a, b);
+      const r = solveExpEq(k, a, b, k * c, S.eq(lhs, String(k * c)));
+      return setTask(`${lhs} = ${k * c}`, r.sols, r.steps, { kb: 'set2', eqFn: x => k * Math.exp(a * x + b) - k * c });
+    }
+    case 3: {
+      const a = pick([1, 1, -1, 2, -2, 0.5, 3]), b = chance(0.8) ? 0 : nz(-2, 2);
+      const Pp = pick([
+        () => P(nz(-6, 6), pick([1, 1, 2, -1, 3])),
+        () => fromRoots(pick([1, 1, -1]), [nz(-5, 5), nz(-5, 5)]),
+        () => P(-pick([1, 4, 9, 16, 2, 3]), 0, 1),
+        () => P(0, nz(-6, 6), 1),
+        () => P(rnd(1, 5), 0, 1),
+      ])();
+      const E = expHTML(a, b);
+      const html = `${polyFactorHTML(Pp)}·${E} = 0`;
+      const r = solvePoly(Pp);
+      const steps = [S.eq(`${polyFactorHTML(Pp)}·${E}`, '0'), S.text(`${E} ist immer positiv (nie 0). Also muss der andere Faktor 0 sein:`), ...r.steps];
+      if (!r.sols.length) steps.push(S.text('Also hat die Gleichung keine Lösung.'));
+      return setTask(html, r.sols, steps, { kb: 'set2', eqFn: x => peval(Pp, x) * Math.exp(a * x + b) });
+    }
+    case 4: {
+      if (chance(0.5)) { // e^(2x) − c·eˣ = 0
+        const c = chance(0.85) ? pick([1, 2, 3, 4, 5, 6, 7]) : -pick([1, 2, 3]);
+        const E = expHTML(1, 0), E2 = expHTML(2, 0);
+        const html = `${E2} ${c > 0 ? MINUS : '+'} ${Math.abs(c) === 1 ? '' : Math.abs(c)}${E} = 0`;
+        const b1 = [S.eq(E, '0'), S.text(`keine Lösung (${E_POS})`)];
+        const r = solveExpEq(1, 1, 0, c, S.eq(E, sNumHTML(q(c))));
+        const b2 = [S.eq(`${E} ${c > 0 ? MINUS : '+'} ${Math.abs(c)}`, '0', opAdd(q(c))), ...r.steps];
+        const steps = [S.eq(html.replace(/ = 0$/, ''), '0'), S.eq(`${E}·(${E} ${c > 0 ? MINUS : '+'} ${Math.abs(c)})`, '0', '', `${E} ausklammern (e<sup>2<i>x</i></sup> = e<sup><i>x</i></sup>·e<sup><i>x</i></sup>)`), S.branches([b1, b2], NP_RULE)];
+        return setTask(html, r.sols, steps, { kb: 'set2', eqFn: x => Math.exp(2 * x) - c * Math.exp(x) });
+      }
+      // Polynom mal e^(ax) ausmultipliziert
+      const a = pick([1, 1, -1, 2]);
+      const Pp = pick([() => P(nz(-6, 6), 1), () => P(-pick([1, 4, 9]), 0, 1), () => P(0, nz(-5, 5), pick([1, 2])), () => fromRoots(1, [nz(-4, 4), nz(-4, 4)])])();
+      const E = expHTML(a, 0);
+      const items = []; for (let i = Pp.length - 1; i >= 0; i--) if (!Pp[i].isZero()) items.push({ neg: Pp[i].isNeg(), body: (i === 0 ? (Pp[i].abs().isOne() ? '' : numHTML(Pp[i])) : monoBody(Pp[i], i) + '·') + E });
+      const lhs = joinSigned(items);
+      const r = solvePoly(Pp);
+      const steps = [S.eq(lhs, '0'), S.eq(`${E}·${polyFactorHTML(Pp)}`, '0', '', `${E} ausklammern`), S.text(`${E} ist immer positiv. Also muss der andere Faktor 0 sein:`), ...r.steps];
+      if (!r.sols.length) steps.push(S.text('Also hat die Gleichung keine Lösung.'));
+      return setTask(`${lhs} = 0`, r.sols, steps, { kb: 'set2', eqFn: x => peval(Pp, x) * Math.exp(a * x) });
+    }
+    case 5: return ePrimeZeros();
+  }
+}
+function ePrimeZeros() {
+  if (chance(0.55)) { // f = P·e^(ax) mit P′ + aP = R
+    const a = pick([1, 1, -1, -1]);
+    const R = pick([() => P(nz(-5, 5), pick([1, -1, 2])), () => fromRoots(pick([1, -1]), [rnd(-4, 4), rnd(-4, 4)]), () => P(0, nz(-4, 4), pick([1, -1])), () => P(-pick([1, 4, 9]), 0, pick([1, -1]))])();
+    // P = Σ (−1)^k R^(k) / a^(k+1)
+    let Pp = P(0), D = R, sgn = 1, ak = q(a);
+    for (let k = 0; k <= pdeg(R); k++) { Pp = padd(Pp, pscale(D, q(sgn).div(ak))); D = pderiv(D); sgn = -sgn; ak = ak.mul(a); }
+    const f = EF([{ P: Pp, a, b: 0 }]);
+    const E = expHTML(a, 0);
+    const r = solvePoly(R);
+    const steps = [...efSteps(f, 1), S.text('<i>f</i>′(<i>x</i>) = 0 setzen:'), S.eq(`${polyFactorHTML(R)}·${E}`, '0'), S.text(`${E} ist immer positiv. Also:`), ...r.steps];
+    if (!r.sols.length) steps.push(S.text('Also hat <i>f</i>′ keine Nullstelle.'));
+    return setTask(`${fName(0)} = ${efHTML(f)}`, r.sols, steps, { kb: 'set2', prompt: 'Bestimme die Nullstellen von <i>f</i>′.', eqFn: (dd => x => efEval(dd, x))(efDeriv(f)) });
+  }
+  // f = k·e^(ax) − m·x  →  f′ = k·a·e^(ax) − m
+  const a = pick([1, 2, -1, 0.5, 3]), k = pick([1, 1, 2, -1]), c = pick([1, 2, 3, 4, 5, 6]);
+  const ka = q(k).mul(a), m = ka.mul(c); // f′ = ka·e^(ax) − m = 0  ⇔  e^(ax) = c
+  const f = EF([{ P: P(k), a, b: 0 }], P(0, m.neg()), chance(0.3));
+  const d = efDeriv(f);
+  const steps = [...efSteps(f, 1), S.text('<i>f</i>′(<i>x</i>) = 0 setzen:')];
+  const E = expHTML(a, 0);
+  const first = S.eq(efHTML(d), '0', opAdd(m, true));
+  const r = solveExpEq(ka, a, 0, m, S.eq((ka.isOne() ? '' : ka.abs().isOne() ? MINUS : sNumHTML(ka, true)) + E, sNumHTML(m, true)));
+  steps.push(first, ...r.steps);
+  return setTask(`${fName(0)} = ${efHTML(f)}`, r.sols, steps, { kb: 'set2', prompt: 'Bestimme die Nullstellen von <i>f</i>′.', eqFn: x => efEval(d, x) });
+}
+
+// ================================================================
+//  Graphen lesen (Teil 1): f, f′, f″ am Graphen deuten
+// ================================================================
+let graphId = 0;
+function niceStep(range, maxLines = 8) {
+  for (const s of [0.5, 1, 2, 5, 10, 20, 50, 100]) if (range / s <= maxLines) return s;
+  return 200;
+}
+// Zeichnet Funktionen; fns: [{f, label, cls}]
+function graphSVG(fns, view, opts = {}) {
+  const W = 340, H = opts.h || 230, padL = 8, padR = 8, padT = 8, padB = 8;
+  const { x0, x1, y0, y1, ys } = view;
+  const sx = x => padL + (x - x0) / (x1 - x0) * (W - padL - padR);
+  const sy = y => padT + (y1 - y) / (y1 - y0) * (H - padT - padB);
+  const id = 'g' + (++graphId);
+  let s = `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.aria || 'Graph'}"><defs><clipPath id="${id}"><rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}"/></clipPath></defs>`;
+  for (let x = Math.ceil(x0); x <= x1; x++) s += `<line class="gl" x1="${sx(x)}" y1="${padT}" x2="${sx(x)}" y2="${H - padB}"/>`;
+  for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) s += `<line class="gl" x1="${padL}" y1="${sy(y)}" x2="${W - padR}" y2="${sy(y)}"/>`;
+  // Achsen
+  const ax = sy(0), ay = sx(0);
+  if (y0 < 0 && y1 > 0) s += `<line class="ax" x1="${padL}" y1="${ax}" x2="${W - padR}" y2="${ax}"/><path class="ah" d="M${W - padR} ${ax} l-7 -3.5 v7z"/>`;
+  if (x0 < 0 && x1 > 0) s += `<line class="ax" x1="${ay}" y1="${H - padB}" x2="${ay}" y2="${padT}"/><path class="ah" d="M${ay} ${padT} l-3.5 7 h7z"/>`;
+  // Beschriftung
+  const labY = Math.min(Math.max(ax + 13, padT + 12), H - padB - 3);
+  for (let x = Math.ceil(x0); x <= x1 - 0.5; x++) if (x !== 0) s += `<text class="tl" x="${sx(x)}" y="${labY}" text-anchor="middle">${x < 0 ? MINUS + -x : x}</text>`;
+  const labX = Math.min(Math.max(ay - 5, padL + 18), W - padR - 4);
+  for (let y = Math.ceil(y0 / ys) * ys; y <= y1 - ys / 2 + 1e-9; y += ys) if (Math.abs(y) > 1e-9) s += `<text class="tl" x="${labX}" y="${sy(y) + 4}" text-anchor="end">${(y < 0 ? MINUS : '') + String(Math.abs(Math.round(y * 10) / 10)).replace('.', ',')}</text>`;
+  if (y0 < 0 && y1 > 0) s += `<text class="tl ax-l" x="${W - padR - 4}" y="${ax - 6}" text-anchor="end">x</text>`;
+  if (x0 < 0 && x1 > 0) s += `<text class="tl ax-l" x="${ay + 6}" y="${padT + 10}">y</text>`;
+  // Kurven
+  for (const g of fns) {
+    let d = '', N = 260;
+    for (let i = 0; i <= N; i++) {
+      const x = x0 + (x1 - x0) * i / N, y = Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), g.f(x)));
+      d += (i ? 'L' : 'M') + sx(x).toFixed(1) + ' ' + sy(y).toFixed(1);
+    }
+    s += `<path class="cv ${g.cls || ''}" clip-path="url(#${id})" d="${d}"/>`;
+    if (g.label) { // Beschriftung an einer Stelle, wo die Kurve im Bild ist
+      let lx = null;
+      for (let i = 0; i <= 40; i++) { const x = x1 - 0.35 - i * (x1 - x0) / 60; const y = g.f(x); if (y > y0 + 0.12 * (y1 - y0) && y < y1 - 0.12 * (y1 - y0)) { lx = x; break; } }
+      if (lx !== null) { const y = g.f(lx); s += `<text class="cl ${g.cls || ''}" x="${sx(lx) - 4}" y="${sy(y) + (g.f(lx - 0.05) < y ? 18 : -9)}" text-anchor="end">${g.label}</text>`; }
+    }
+  }
+  return s + '</svg>';
+}
+function viewFor(fs, xs, pad = 1.6) {
+  let x0 = Math.min(Math.min(...xs) - pad, -1), x1 = Math.max(Math.max(...xs) + pad, 1);
+  if (x1 - x0 < 6) { const e = (6 - (x1 - x0)) / 2; x0 -= e; x1 += e; }
+  let lo = Infinity, hi = -Infinity;
+  const a = Math.min(...xs) - 0.6, b = Math.max(...xs) + 0.6;
+  for (const f of fs) for (let i = 0; i <= 60; i++) { const x = a + (b - a) * i / 60; const y = f(x); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+  lo = Math.min(lo, 0); hi = Math.max(hi, 0);
+  let r = hi - lo; if (r < 2) { hi += 1; lo -= 1; r = hi - lo; }
+  lo -= 0.18 * r; hi += 0.18 * r;
+  const ys = niceStep(hi - lo);
+  return { x0: Math.floor(x0 * 2) / 2, x1: Math.ceil(x1 * 2) / 2, y0: Math.floor(lo / ys) * ys, y1: Math.ceil(hi / ys) * ys, ys };
+}
+
+// ---------- Zufallsfunktion über ihre Ableitung ----------
+// liefert {f, d, dd (Polynome), crit: [{x, kind:'max'|'min'|'sattel'}], infl: [x (nur schöne)]}
+function randGraphFn(type) {
+  type = type || pick(['A', 'A', 'B', 'C', 'C', 'D']);
+  let d, k = pick([1, -1]) * pick([1, 1, 0.5, 2]);
+  const ints = (n, lo, hi, gap = 2) => { let r; do { r = [...Array(n)].map(() => rnd(lo, hi)).sort((a, b) => a - b); } while (r.some((v, i) => i && v - r[i - 1] < gap)); return r; };
+  if (type === 'A') d = fromRoots(k, ints(2, -3, 3));
+  else if (type === 'B') { k = pick([1, -1]) * pick([0.5, 1]) * 0.5; d = fromRoots(k, ints(3, -3, 3, 1)); }
+  else if (type === 'C') { const [a, b] = shuffle(ints(2, -3, 3, 2)); k = pick([1, -1]) * 0.5; d = fromRoots(k, [a, a, b]); }
+  else { const a = rnd(-2, 2); d = fromRoots(k, [a, a]); }
+  const f0 = pint(d);
+  // Konstante so wählen, dass der Graph gut im Bild liegt
+  const xs = rootsOf(d);
+  const ys = xs.map(x => peval(f0, x));
+  const mid = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const f = padd(f0, P(Q.of(Math.round(-mid * 2) / 2 + pick([0, 0.5, 1, -1]))));
+  const dd = pderiv(d);
+  const crit = rootsOf(d).map(x => {
+    const l = peval(d, x - 0.01), r = peval(d, x + 0.01);
+    return { x, kind: l > 0 && r < 0 ? 'max' : l < 0 && r > 0 ? 'min' : 'sattel' };
+  });
+  const infl = rootsOfDD(dd).filter(x => Math.abs(x * 2 - Math.round(x * 2)) < 1e-9 && Math.sign(peval(dd, x - 0.01)) !== Math.sign(peval(dd, x + 0.01)));
+  return { type, f, d, dd, crit, infl, xs };
+}
+function rootsOf(d) { // ganzzahlige Nullstellen (so konstruiert)
+  const r = []; for (let x = -6; x <= 6; x++) if (Math.abs(peval(d, x)) < 1e-9) r.push(x); return r;
+}
+function rootsOfDD(dd) { // Nullstellen von f″ (Grad ≤ 2), auch halbzahlig
+  const r = []; for (let x = -12; x <= 12; x++) { const v = x / 2; if (Math.abs(peval(dd, v)) < 1e-9) r.push(v); }
+  return r;
+}
+const fmtX = x => (x < 0 ? MINUS : '') + String(Math.abs(x)).replace('.', ',');
+const interval = (a, b) => `[${fmtX(a)}; ${fmtX(b)}]`;
+const signAt = (p, x) => Math.sign(peval(p, x));
+// Prüft „überall > 0“ bzw. „< 0“ auf (a, b) bis auf einzelne Nullstellen
+function signOn(p, a, b) {
+  let pos = 0, neg = 0; for (let i = 1; i < 60; i++) { const v = peval(p, a + (b - a) * i / 60); if (v > 1e-9) pos++; else if (v < -1e-9) neg++; }
+  return pos && !neg ? 1 : neg && !pos ? -1 : 0;
+}
+
+// ---------- Aussagen ----------
+const FX = '<i>f</i>', FP = '<i>f</i>′', FPP = '<i>f</i>″';
+function stmtMono(G, src) { // Monotonie auf Intervall
+  const pts = [Math.floor(G.view.x0 + 0.5), ...G.crit.map(c => c.x), Math.ceil(G.view.x1 - 0.5)];
+  const i = rnd(0, pts.length - 2); let a = pts[i], b = pts[i + 1];
+  if (b - a > 3) { a = b - rnd(1, 3); } if (b - a < 1) b = a + 1;
+  if (chance(0.3)) { a = Math.max(G.view.x0 + 0.5, a - 1) | 0; } // manchmal über eine Extremstelle hinweg
+  const s = signOn(G.d, a, b), up = chance(0.5);
+  const truth = up ? s === 1 : s === -1;
+  const word = up ? 'streng monoton steigend' : 'streng monoton fallend';
+  const why = s === 1 ? `Auf ${interval(a, b)} gilt ${FP}(<i>x</i>) > 0 (bis auf einzelne Stellen), also ist ${FX} dort streng monoton steigend.`
+    : s === -1 ? `Auf ${interval(a, b)} gilt ${FP}(<i>x</i>) < 0 (bis auf einzelne Stellen), also ist ${FX} dort streng monoton fallend.`
+      : `${FP} wechselt auf ${interval(a, b)} das Vorzeichen, also ist ${FX} dort nicht durchgehend monoton.`;
+  const hint = src === 'f' ? ' Das sieht man direkt am Verlauf des Graphen.' : ` Dafür schaut man, ob der Graph von ${FP} oberhalb oder unterhalb der <i>x</i>-Achse liegt.`;
+  return { text: `${FX} ist im Intervall ${interval(a, b)} ${word}.`, truth, why: why + hint };
+}
+function stmtExtremum(G) {
+  const real = G.crit;
+  const c = pick(real), kind = c.kind !== 'sattel' && chance(0.45) ? pick([c.kind, 'ext']) : pick(['max', 'min', 'ext']);
+  let x = c.x;
+  if (chance(0.2)) { // Stelle ohne Nullstelle von f′
+    const cand = [-3, -2, -1, 0, 1, 2, 3].filter(v => !real.some(r => r.x === v) && v > G.view.x0 + 0.5 && v < G.view.x1 - 0.5);
+    if (cand.length) x = pick(cand);
+  }
+  const at = real.find(r => r.x === x);
+  const name = { max: 'einen Hochpunkt', min: 'einen Tiefpunkt', ext: 'eine Extremstelle' }[kind];
+  const truth = !!at && (kind === 'ext' ? at.kind !== 'sattel' : at.kind === kind);
+  let why;
+  if (!at) why = `${FP}(${fmtX(x)}) ≠ 0, die notwendige Bedingung ist nicht erfüllt. Also hat ${FX} bei <i>x</i> = ${fmtX(x)} keine Extremstelle.`;
+  else if (at.kind === 'sattel') why = `${FP} hat bei <i>x</i> = ${fmtX(x)} zwar eine Nullstelle, wechselt dort aber nicht das Vorzeichen. Das ist ein Sattelpunkt, keine Extremstelle.`;
+  else why = `${FP} hat bei <i>x</i> = ${fmtX(x)} eine Nullstelle mit Vorzeichenwechsel von ${at.kind === 'max' ? '+ nach −' : '− nach +'}. Also hat ${FX} dort einen ${at.kind === 'max' ? 'Hochpunkt' : 'Tiefpunkt'}.`;
+  return { text: `${FX} hat an der Stelle <i>x</i> = ${fmtX(x)} ${name}.`, truth, why };
+}
+function stmtInfl(G) {
+  const cand = new Set([...G.infl, ...G.crit.map(c => c.x)]);
+  const x = pick([...cand]);
+  const truth = G.infl.includes(x);
+  const isCrit = G.crit.find(c => c.x === x);
+  let why;
+  if (truth) why = `Der Graph von ${FP} hat bei <i>x</i> = ${fmtX(x)} einen ${signAt(G.dd, x - 0.01) > 0 ? 'Hochpunkt' : 'Tiefpunkt'}${isCrit ? ' (und berührt dort die x-Achse)' : ''}. Dort ändert ${FX} sein Krümmungsverhalten – also eine Wendestelle${isCrit ? ', genauer ein Sattelpunkt' : ''}.`;
+  else why = `Bei <i>x</i> = ${fmtX(x)} hat ${FP} eine Nullstelle mit Vorzeichenwechsel. Das ist eine Extremstelle von ${FX}. Wendestellen von ${FX} liegen dort, wo ${FP} einen Hoch- oder Tiefpunkt hat.`;
+  return { text: `Der Graph von ${FX} hat an der Stelle <i>x</i> = ${fmtX(x)} einen Wendepunkt.`, truth, why };
+}
+function stmtCurv(G, useFpp) {
+  let x, tries = 0;
+  do { x = rnd(Math.ceil(G.view.x0 + 0.5), Math.floor(G.view.x1 - 0.5)); tries++; } while ((Math.abs(peval(G.dd, x)) < 0.4 || G.infl.includes(x)) && tries < 30);
+  const s = signAt(G.dd, x), left = chance(0.5);
+  const truth = left ? s > 0 : s < 0;
+  const text = useFpp ? `${FPP}(${fmtX(x)}) ${left ? '>' : '<'} 0` : `Der Graph von ${FX} ist an der Stelle <i>x</i> = ${fmtX(x)} ${left ? 'linksgekrümmt' : 'rechtsgekrümmt'}.`;
+  const why = `Der Graph von ${FP} ${s > 0 ? 'steigt' : 'fällt'} bei <i>x</i> = ${fmtX(x)}. Also ist ${FPP}(${fmtX(x)}) ${s > 0 ? '> 0' : '< 0'} und der Graph von ${FX} dort ${s > 0 ? 'linksgekrümmt' : 'rechtsgekrümmt'}.`;
+  return { text, truth, why };
+}
+function stmtSattel(G) {
+  const x = pick(G.crit).x, at = G.crit.find(c => c.x === x);
+  const truth = at.kind === 'sattel';
+  const why = truth ? `${FP} hat bei <i>x</i> = ${fmtX(x)} eine Nullstelle ohne Vorzeichenwechsel (der Graph berührt die x-Achse). Also hat ${FX} dort einen Sattelpunkt.`
+    : `${FP} wechselt bei <i>x</i> = ${fmtX(x)} das Vorzeichen. Also liegt dort eine Extremstelle vor, kein Sattelpunkt.`;
+  return { text: `${FX} hat an der Stelle <i>x</i> = ${fmtX(x)} einen Sattelpunkt.`, truth, why };
+}
+// Aussagen über f′ am Graphen von f
+function stmtSlope(G) {
+  const r = Math.random();
+  if (r < 0.45) {
+    let x, t = 0; do { x = rnd(Math.ceil(G.view.x0 + 0.5), Math.floor(G.view.x1 - 0.5)); t++; } while (Math.abs(peval(G.d, x)) < 0.6 && t < 30);
+    const s = signAt(G.d, x), gt = chance(0.5), truth = gt ? s > 0 : s < 0;
+    return { text: `${FP}(${fmtX(x)}) ${gt ? '>' : '<'} 0`, truth, why: `Bei <i>x</i> = ${fmtX(x)} ${s > 0 ? 'steigt' : 'fällt'} der Graph von ${FX}. Die Steigung ist dort also ${s > 0 ? 'positiv' : 'negativ'}: ${FP}(${fmtX(x)}) ${s > 0 ? '> 0' : '< 0'}.` };
+  }
+  if (r < 0.75) {
+    const real = chance(0.6);
+    let x;
+    if (real) x = pick(G.crit).x;
+    else { const cand = [-3, -2, -1, 0, 1, 2, 3].filter(v => Math.abs(peval(G.d, v)) > 0.6 && v > G.view.x0 + 0.5 && v < G.view.x1 - 0.5); x = cand.length ? pick(cand) : pick(G.crit).x; }
+    const truth = Math.abs(peval(G.d, x)) < 1e-9;
+    return { text: `${FP}(${fmtX(x)}) = 0`, truth, why: truth ? `Bei <i>x</i> = ${fmtX(x)} hat der Graph von ${FX} eine waagerechte Tangente (${G.crit.find(c => c.x === x).kind === 'sattel' ? 'Sattelpunkt' : 'Extrempunkt'}). Dort ist die Steigung 0.` : `Bei <i>x</i> = ${fmtX(x)} ist die Tangente nicht waagerecht, der Graph ${signAt(G.d, x) > 0 ? 'steigt' : 'fällt'} dort. Also ist ${FP}(${fmtX(x)}) ≠ 0.` };
+  }
+  const n = G.crit.length, claim = chance(0.5) ? n : n + pick([-1, 1]);
+  return { text: `${FP} hat genau ${claim} Nullstelle${claim === 1 ? '' : 'n'}.`, truth: claim === n, why: `Der Graph von ${FX} hat ${n} Stelle${n === 1 ? '' : 'n'} mit waagerechter Tangente (Extrem- oder Sattelpunkte). Also hat ${FP} genau ${n} Nullstelle${n === 1 ? '' : 'n'}.` };
+}
+
+const GR_LEVELS = [
+  { id: 1, title: 'Graph von <i>f</i>: Steigung ablesen', ex: `<i>f</i>′(1) > 0 ?` },
+  { id: 2, title: 'Graph von <i>f</i>′: Extrempunkte', ex: 'Hochpunkt, Tiefpunkt, Monotonie' },
+  { id: 3, title: 'Graph von <i>f</i>′: Krümmung', ex: 'Wendepunkt, Sattelpunkt' },
+  { id: 4, title: 'Graphen zuordnen', ex: `<i>f</i> ↔ <i>f</i>′` },
+  { id: 5, title: 'Gemischt', ex: `auch mit <i>f</i>″` },
+];
+function graphOf(G, which) {
+  const fn = which === 'f' ? x => peval(G.f, x) : x => peval(G.d, x);
+  return { fn, label: which === 'f' ? 'f' : 'f′' };
+}
+const nb = s => s.replace(/<i>x<\/i> = /g, '<i>x</i>&nbsp;=&nbsp;');
+function tfTask(G, which, stmt) {
+  const g = graphOf(G, which);
+  return {
+    mode: 'tf', prompt: `Abgebildet ist der Graph ${which === 'f' ? 'einer Funktion <i>f</i>' : 'der Ableitung <i>f</i>′ einer Funktion <i>f</i>'}. Ist die Aussage wahr oder falsch?`,
+    graph: graphSVG([{ f: g.fn, label: g.label }], G.view, { aria: 'Graph von ' + g.label }), stmt: nb(stmt.text), truth: stmt.truth, why: nb(stmt.why), _G: G,
+  };
+}
+function makeGR(level) {
+  if (level === 5) level = pick([1, 2, 3, 4, 'fpp']);
+  const G = randGraphFn(level === 3 || level === 'fpp' ? pick(['A', 'C', 'C', 'D']) : undefined);
+  const which = level === 1 ? 'f' : 'd';
+  G.view = viewFor([which === 'f' ? x => peval(G.f, x) : x => peval(G.d, x)], G.xs.length ? G.xs : [0]);
+  if (level === 1) return tfTask(G, 'f', chance(0.75) ? stmtSlope(G) : stmtMono(G, 'f'));
+  if (level === 2) {
+    const st = chance(0.65) ? stmtExtremum(G) : stmtMono(G, 'd');
+    return tfTask(G, 'd', st);
+  }
+  if (level === 3) {
+    const r = Math.random();
+    const st = r < 0.4 ? stmtInfl(G) : r < 0.75 ? stmtCurv(G, false) : (G.crit.some(c => c.kind === 'sattel') || chance(0.5) ? stmtSattel(G) : stmtInfl(G));
+    return tfTask(G, 'd', st);
+  }
+  if (level === 'fpp') return tfTask(G, 'd', stmtCurv(G, true));
+  return matchTask();
+}
+// Zuordnen: zu f den Graphen von f′ finden oder umgekehrt
+function matchTask() {
+  const G = randGraphFn(pick(['A', 'A', 'B', 'C']));
+  const toDeriv = chance(0.55);
+  const fF = x => peval(G.f, x), fD = x => peval(G.d, x);
+  const shift = pick([-1, 1]);
+  let main, correct, wrongs;
+  if (toDeriv) {
+    main = fF; correct = fD;
+    wrongs = [x => -fD(x), chance(0.6) ? x => peval(G.dd, x) : x => fD(x - 2 * shift)];
+  } else {
+    main = fD; correct = fF;
+    const fm = (G.crit.map(c => fF(c.x)).reduce((a, b) => a + b, 0)) / G.crit.length;
+    wrongs = [x => 2 * fm - fF(x), chance(0.6) ? x => fD(x) : x => fF(x - 2 * shift)];
+  }
+  // unterscheidbar machen
+  const differs = (g, h) => G.xs.concat([-2.5, -1.5, 0.5, 1.5, 2.5]).some(x => Math.abs(g(x) - h(x)) > 0.3);
+  wrongs = wrongs.filter(w => differs(w, correct));
+  if (wrongs.length < 2) wrongs.push(x => -correct(x) + 1);
+  const opts = shuffle([{ f: correct, ok: true }, ...wrongs.slice(0, 2).map(f => ({ f, ok: false }))]);
+  const vMain = viewFor([main], G.xs.length ? G.xs : [0]);
+
+  const L = ['A', 'B', 'C'];
+  const ex = G.crit.filter(c => c.kind !== 'sattel'), sat = G.crit.filter(c => c.kind === 'sattel');
+  const list = arr => arr.map(c => fmtX(c.x)).join(' und ');
+  let why;
+  if (toDeriv) why = `Der Graph von ${FX} hat waagerechte Tangenten bei <i>x</i> = ${list(G.crit)}. Dort muss ${FP} Nullstellen haben${sat.length ? ` (bei ${list(sat)} ohne Vorzeichenwechsel)` : ''}. Wo ${FX} steigt, liegt der Graph von ${FP} oberhalb der <i>x</i>-Achse, wo ${FX} fällt, unterhalb.`;
+  else why = `${FP} hat Nullstellen bei <i>x</i> = ${list(G.crit)}${ex.length ? `; mit Vorzeichenwechsel bei ${list(ex)} – dort hat ${FX} ${ex.length === 1 ? 'einen Extrempunkt' : 'Extrempunkte'}` : ''}${sat.length ? `; ohne Vorzeichenwechsel bei ${list(sat)} – dort hat ${FX} einen Sattelpunkt` : ''}. Wo ${FP} positiv ist, steigt ${FX}, wo ${FP} negativ ist, fällt ${FX}.`;
+  return {
+    mode: 'mc', prompt: toDeriv ? 'Abgebildet ist der Graph einer Funktion <i>f</i>. Welcher Graph gehört zur Ableitung <i>f</i>′?' : 'Abgebildet ist der Graph der Ableitung <i>f</i>′. Welcher Graph könnte zu <i>f</i> gehören?',
+    graph: graphSVG([{ f: main, label: toDeriv ? 'f' : 'f′' }], vMain),
+    options: opts.map((o, i) => ({ key: L[i], html: graphSVG([{ f: o.f, cls: 'alt' }], viewFor([o.f], G.xs.length ? G.xs : [0]), { h: 150, aria: 'Graph ' + L[i] }), ok: o.ok })),
+    why: nb(why + ` Das passt nur zu Graph ${L[opts.findIndex(o => o.ok)]}.`),
+  };
+}
+
+// ================================================================
+//  Wissenstest: Regeln, Bedingungen, Begriffe
+// ================================================================
+// Frage: [Frage, [richtig, falsch, falsch, …], Erklärung]  –  bei ['wahr','falsch'] bleibt die Reihenfolge
+const f_ = (k = 0, a = '<i>x</i>') => `<i>f</i>${PRIME[k]}(${a})`;
+const xE = '<i>x</i><sub>E</sub>', xW = '<i>x</i><sub>W</sub>', x0 = '<i>x</i><sub>0</sub>';
+const ex_ = s => `e<sup>${s}</sup>`;
+const W = 'wahr', F = 'falsch';
+const intg = (a, b, body = f_(), dv = 'x') => `<span class="int">∫<span class="lim"><sup>${b}</sup><sub>${a}</sub></span></span>${body}&thinsp;d<i>${dv}</i>`;
+
+const POOL = {
+  regeln: [
+    [`Was gibt ${f_(1, '<i>a</i>')} geometrisch an?`, [`die Steigung der Tangente an den Graphen von <i>f</i> im Punkt <i>P</i>(<i>a</i> | ${f_(0, '<i>a</i>')})`, `den Funktionswert von <i>f</i> an der Stelle <i>a</i>`, `den Flächeninhalt unter dem Graphen bis <i>a</i>`, `die Nullstelle der Tangente`], `Die Ableitung an einer Stelle ist die Steigung der Tangente (momentane Änderungsrate).`],
+    [`Potenzregel: Die Ableitung von ${f_()} = <i>x</i><sup><i>n</i></sup> ist …`, [`${f_(1)} = <i>n</i>·<i>x</i><sup><i>n</i>−1</sup>`, `${f_(1)} = <i>x</i><sup><i>n</i>−1</sup>`, `${f_(1)} = <i>n</i>·<i>x</i><sup><i>n</i></sup>`, `${f_(1)} = (<i>n</i> − 1)·<i>x</i><sup><i>n</i></sup>`], `Der Exponent wandert als Faktor nach vorne und wird um 1 kleiner.`],
+    [`Welche Ableitung hat eine konstante Funktion ${f_()} = <i>c</i>?`, [`${f_(1)} = 0`, `${f_(1)} = <i>c</i>`, `${f_(1)} = 1`, `${f_(1)} = <i>c</i>·<i>x</i>`], `Der Graph ist eine waagerechte Gerade, die Steigung ist überall 0.`],
+    [`Faktorregel: Für <i>g</i>(<i>x</i>) = <i>k</i>·${f_()} gilt …`, [`<i>g</i>′(<i>x</i>) = <i>k</i>·${f_(1)}`, `<i>g</i>′(<i>x</i>) = ${f_(1)}`, `<i>g</i>′(<i>x</i>) = <i>k</i> + ${f_(1)}`, `<i>g</i>′(<i>x</i>) = 0`], `Ein konstanter Faktor bleibt beim Ableiten erhalten.`],
+    [`Summenregel: Für <i>g</i>(<i>x</i>) = ${f_()} + <i>h</i>(<i>x</i>) gilt …`, [`<i>g</i>′(<i>x</i>) = ${f_(1)} + <i>h</i>′(<i>x</i>)`, `<i>g</i>′(<i>x</i>) = ${f_(1)}·<i>h</i>′(<i>x</i>)`, `<i>g</i>′(<i>x</i>) = ${f_(1)} + <i>h</i>(<i>x</i>)`, `<i>g</i>′(<i>x</i>) = ${f_()} + <i>h</i>′(<i>x</i>)`], `Eine Summe wird summandenweise abgeleitet.`],
+    [`Die Ableitung von ${f_()} = 5<i>x</i> ist …`, [`${f_(1)} = 5`, `${f_(1)} = 5<i>x</i>`, `${f_(1)} = 0`, `${f_(1)} = <i>x</i>`], `5<i>x</i> = 5·<i>x</i><sup>1</sup>, also 5·1·<i>x</i><sup>0</sup> = 5. Der Graph ist eine Gerade mit Steigung 5.`],
+    [`Der Differenzenquotient ${frHTML(`${f_(0, '<i>b</i>')} − ${f_(0, '<i>a</i>')}`, '<i>b</i> − <i>a</i>')} gibt … an.`, [`die mittlere Änderungsrate (Sekantensteigung) im Intervall [<i>a</i>; <i>b</i>]`, `die momentane Änderungsrate an der Stelle <i>a</i>`, `den Flächeninhalt unter dem Graphen von <i>a</i> bis <i>b</i>`, `die Krümmung des Graphen`], `Er ist die Steigung der Sekante durch die Punkte bei <i>a</i> und <i>b</i>.`],
+    [`Die Tangente an den Graphen von <i>f</i> im Punkt <i>P</i>(<i>a</i> | ${f_(0, '<i>a</i>')}) hat die Gleichung …`, [`<i>y</i> = ${f_(1, '<i>a</i>')}·(<i>x</i> − <i>a</i>) + ${f_(0, '<i>a</i>')}`, `<i>y</i> = ${f_(0, '<i>a</i>')}·(<i>x</i> − <i>a</i>) + ${f_(1, '<i>a</i>')}`, `<i>y</i> = ${f_(1, '<i>a</i>')}·<i>x</i> + ${f_(0, '<i>a</i>')}`, `<i>y</i> = ${f_(1)}·(<i>x</i> − <i>a</i>) + ${f_(0, '<i>a</i>')}`], `Steigung <i>m</i> = ${f_(1, '<i>a</i>')}, und die Tangente geht durch <i>P</i>(<i>a</i> | ${f_(0, '<i>a</i>')}).`],
+    [`<i>f</i>(<i>t</i>) gibt die Wassermenge in einem Becken zur Zeit <i>t</i> an. Was beschreibt <i>f</i>′(<i>t</i>)?`, [`die momentane Änderungsrate der Wassermenge (z. B. in Liter pro Minute)`, `die Wassermenge zur Zeit <i>t</i>`, `die durchschnittliche Wassermenge`, `die gesamte zugeflossene Wassermenge`], `Die Ableitung beschreibt, wie schnell sich der Bestand gerade ändert.`],
+    [`Was ist ${f_(2)}?`, [`die zweite Ableitung von <i>f</i>, also die Ableitung von <i>f</i>′`, `eine Stammfunktion von <i>f</i>`, `das Quadrat von <i>f</i>′`, `der Funktionswert von <i>f</i> an der Stelle 2`], `${f_(2)} entsteht, wenn man <i>f</i>′ noch einmal ableitet.`],
+    [`Die Ableitung von ${f_()} = <i>x</i><sup>3</sup> + 7 ist ${f_(1)} = 3<i>x</i><sup>2</sup> + 7.`, [F, W], `Falsch: Der konstante Summand 7 fällt weg. Richtig ist ${f_(1)} = 3<i>x</i><sup>2</sup>.`],
+    [`Eine ganzrationale Funktion hat den Grad 3. Welchen Grad hat ihre Ableitung?`, ['2', '3', '4', '1'], `Beim Ableiten sinkt der höchste Exponent um 1.`],
+  ],
+  bed: [
+    [`Notwendige Bedingung für eine Extremstelle bei ${xE}:`, [`${f_(1, xE)} = 0`, `${f_(2, xE)} = 0`, `${f_(0, xE)} = 0`, `${f_(1, xE)} > 0`], `An einer Extremstelle ist die Tangente waagerecht, also ${f_(1, xE)} = 0.`],
+    [`Hinreichende Bedingung für einen Hochpunkt bei ${xE}:`, [`${f_(1, xE)} = 0 und ${f_(2, xE)} < 0`, `${f_(1, xE)} = 0 und ${f_(2, xE)} > 0`, `${f_(2, xE)} = 0 und ${f_(3, xE)} ≠ 0`, `${f_(0, xE)} = 0 und ${f_(1, xE)} < 0`], `Waagerechte Tangente und Rechtskrümmung (${f_(2)} < 0) ergeben einen Hochpunkt.`],
+    [`Hinreichende Bedingung für einen Tiefpunkt bei ${xE}:`, [`${f_(1, xE)} = 0 und ${f_(2, xE)} > 0`, `${f_(1, xE)} = 0 und ${f_(2, xE)} < 0`, `${f_(1, xE)} > 0 und ${f_(2, xE)} > 0`, `${f_(2, xE)} = 0 und ${f_(3, xE)} > 0`], `Waagerechte Tangente und Linkskrümmung (${f_(2)} > 0) ergeben einen Tiefpunkt.`],
+    [`Notwendige Bedingung für eine Wendestelle bei ${xW}:`, [`${f_(2, xW)} = 0`, `${f_(1, xW)} = 0`, `${f_(0, xW)} = 0`, `${f_(3, xW)} = 0`], `An einer Wendestelle ändert sich die Krümmung, dafür muss ${f_(2, xW)} = 0 sein.`],
+    [`Hinreichende Bedingung für eine Wendestelle bei ${xW}:`, [`${f_(2, xW)} = 0 und ${f_(3, xW)} ≠ 0`, `${f_(2, xW)} = 0 und ${f_(1, xW)} ≠ 0`, `${f_(1, xW)} = 0 und ${f_(2, xW)} ≠ 0`, `${f_(2, xW)} ≠ 0`], `Mit ${f_(3, xW)} ≠ 0 wechselt ${f_(2)} bei ${xW} das Vorzeichen.`],
+    [`Was ist ein Sattelpunkt?`, [`ein Wendepunkt mit waagerechter Tangente`, `ein Hochpunkt mit ${f_(2)} = 0`, `der Schnittpunkt mit der <i>y</i>-Achse`, `ein Punkt mit ${f_()} = 0 und ${f_(1)} ≠ 0`], `Beim Sattelpunkt gilt ${f_(1)} = 0 und ${f_(2)} = 0 mit Krümmungswechsel, z. B. bei <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> an der Stelle 0.`],
+    [`Wenn ${f_(1, xE)} = 0 ist, hat <i>f</i> an der Stelle ${xE} immer eine Extremstelle.`, [F, W], `Falsch: Die Bedingung ist nur notwendig. Gegenbeispiel <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup>: <i>f</i>′(0) = 0, aber bei 0 liegt ein Sattelpunkt.`],
+    [`Es gilt <i>f</i>′(2) = 0 und <i>f</i>″(2) = 0. Was folgt daraus?`, [`Man kann noch nicht entscheiden – man prüft z. B. den Vorzeichenwechsel von <i>f</i>′.`, `<i>f</i> hat bei 2 einen Hochpunkt.`, `<i>f</i> hat bei 2 einen Tiefpunkt.`, `<i>f</i> hat bei 2 sicher keinen Extrempunkt.`], `Mit ${f_(2)} = 0 versagt das ${f_(2)}-Kriterium. Beispiele: <i>x</i><sup>4</sup> hat bei 0 einen Tiefpunkt, <i>x</i><sup>3</sup> einen Sattelpunkt.`],
+    [`<i>f</i> hat bei ${xE} einen Hochpunkt, wenn …`, [`<i>f</i>′ bei ${xE} das Vorzeichen von + nach − wechselt`, `<i>f</i>′ bei ${xE} das Vorzeichen von − nach + wechselt`, `<i>f</i>″ bei ${xE} das Vorzeichen wechselt`, `<i>f</i> bei ${xE} das Vorzeichen wechselt`], `Erst steigt <i>f</i> (<i>f</i>′ > 0), dann fällt <i>f</i> (<i>f</i>′ < 0): ein Hochpunkt.`],
+    [`Wie bestimmt man die <i>y</i>-Koordinate eines Extrempunkts?`, [`Man setzt ${xE} in <i>f</i> ein: ${f_(0, xE)}`, `Man setzt ${xE} in <i>f</i>′ ein.`, `Man setzt ${xE} in <i>f</i>″ ein.`, `Man löst <i>f</i>(<i>x</i>) = 0.`], `Der Punkt liegt auf dem Graphen von <i>f</i>, also <i>E</i>(${xE} | ${f_(0, xE)}).`],
+    [`Es gilt ${f_(1, x0)} = 0 und ${f_(2, x0)} = −4. Was liegt bei ${x0} vor?`, ['ein Hochpunkt', 'ein Tiefpunkt', 'ein Wendepunkt', 'ein Sattelpunkt'], `Waagerechte Tangente und ${f_(2)} < 0 (rechtsgekrümmt): Hochpunkt.`],
+    [`Es gilt ${f_(2, x0)} = 0 und ${f_(3, x0)} = 6. Was liegt bei ${x0} vor?`, ['eine Wendestelle', 'ein Hochpunkt', 'ein Tiefpunkt', 'eine Nullstelle'], `Das ist die hinreichende Bedingung für eine Wendestelle.`],
+    [`Ein Sattelpunkt ist ein besonderer Wendepunkt.`, [W, F], `Wahr: ein Wendepunkt, an dem zusätzlich die Tangente waagerecht ist.`],
+  ],
+  graph: [
+    [`Gilt ${f_(1)} > 0 für alle <i>x</i> in einem Intervall <i>I</i>, dann ist <i>f</i> auf <i>I</i> …`, ['streng monoton steigend', 'streng monoton fallend', 'linksgekrümmt', 'positiv'], `Monotoniesatz: positive Steigung bedeutet steigend.`],
+    [`Gilt ${f_(2)} > 0 auf einem Intervall, dann ist der Graph von <i>f</i> dort …`, ['linksgekrümmt', 'rechtsgekrümmt', 'streng monoton steigend', 'oberhalb der <i>x</i>-Achse'], `${f_(2)} > 0 heißt, die Steigung nimmt zu: eine Linkskurve.`],
+    [`Der Graph ist rechtsgekrümmt, wenn …`, [`${f_(2)} < 0`, `${f_(2)} > 0`, `${f_(1)} < 0`, `${f_()} < 0`], `Bei ${f_(2)} < 0 nimmt die Steigung ab: eine Rechtskurve.`],
+    [`Der Graph von <i>f</i>′ hat bei ${x0} eine Nullstelle mit Vorzeichenwechsel von − nach +. Was bedeutet das für <i>f</i>?`, [`<i>f</i> hat bei ${x0} einen Tiefpunkt.`, `<i>f</i> hat bei ${x0} einen Hochpunkt.`, `<i>f</i> hat bei ${x0} einen Wendepunkt.`, `<i>f</i> hat bei ${x0} eine Nullstelle.`], `Erst fällt <i>f</i>, dann steigt <i>f</i>: ein Tiefpunkt.`],
+    [`Der Graph von <i>f</i>′ hat bei ${x0} einen Hochpunkt. Was bedeutet das für <i>f</i>?`, [`<i>f</i> hat bei ${x0} eine Wendestelle.`, `<i>f</i> hat bei ${x0} einen Hochpunkt.`, `<i>f</i> hat bei ${x0} eine Nullstelle.`, `<i>f</i> ist bei ${x0} nicht definiert.`], `Extremstellen von <i>f</i>′ sind Wendestellen von <i>f</i>.`],
+    [`Wo der Graph von <i>f</i>′ oberhalb der <i>x</i>-Achse verläuft, ist <i>f</i> …`, ['streng monoton steigend', 'positiv', 'linksgekrümmt', 'streng monoton fallend'], `<i>f</i>′ > 0 bedeutet positive Steigung von <i>f</i>.`],
+    [`Wie verhält sich ${f_()} = −2<i>x</i><sup>3</sup> + <i>x</i> für <i>x</i> → +∞?`, [`${f_()} → −∞`, `${f_()} → +∞`, `${f_()} → 0`, `${f_()} → −2`], `Entscheidend ist der Summand mit dem höchsten Exponenten: −2<i>x</i><sup>3</sup> wird beliebig stark negativ.`],
+    [`Der Graph von ${f_()} = <i>x</i><sup>4</sup> − 3<i>x</i><sup>2</sup> + 1 ist …`, ['achsensymmetrisch zur <i>y</i>-Achse', 'punktsymmetrisch zum Ursprung', 'weder achsen- noch punktsymmetrisch', 'symmetrisch zur <i>x</i>-Achse'], `Es kommen nur gerade Exponenten vor (die 1 zählt als 1·<i>x</i><sup>0</sup>).`],
+    [`Der Graph von ${f_()} = <i>x</i><sup>3</sup> − 4<i>x</i> ist …`, ['punktsymmetrisch zum Ursprung', 'achsensymmetrisch zur <i>y</i>-Achse', 'weder achsen- noch punktsymmetrisch', 'symmetrisch zur <i>x</i>-Achse'], `Es kommen nur ungerade Exponenten vor.`],
+    [`Wie viele Extremstellen kann eine ganzrationale Funktion vom Grad 3 höchstens haben?`, ['2', '3', '1', '4'], `<i>f</i>′ hat den Grad 2 und damit höchstens 2 Nullstellen.`],
+    [`Wie viele Nullstellen kann eine ganzrationale Funktion vom Grad 4 höchstens haben?`, ['4', '3', '5', '2'], `Eine ganzrationale Funktion vom Grad <i>n</i> hat höchstens <i>n</i> Nullstellen.`],
+    [`Ist <i>f</i> streng monoton steigend, dann gilt ${f_(1)} > 0 für alle <i>x</i>.`, [F, W], `Falsch: <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> ist streng monoton steigend, aber <i>f</i>′(0) = 0.`],
+    [`In einem Wendepunkt ändert sich …`, ['das Krümmungsverhalten (Links- und Rechtskurve)', 'das Monotonieverhalten', 'das Vorzeichen von <i>f</i>', 'immer das Vorzeichen von <i>f</i>′'], `Wendepunkte trennen Links- und Rechtskurven.`],
+  ],
+  integral: [
+    [`<i>F</i> heißt Stammfunktion von <i>f</i>, wenn …`, [`<i>F</i>′(<i>x</i>) = ${f_()}`, `${f_(1)} = <i>F</i>(<i>x</i>)`, `<i>F</i>(<i>x</i>) = ${f_()} + <i>c</i>`, `<i>F</i>″(<i>x</i>) = ${f_()}`], `Leitet man <i>F</i> ab, erhält man <i>f</i>.`],
+    [`Hauptsatz: ${intg('<i>a</i>', '<i>b</i>')} = …`, [`<i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>)`, `<i>F</i>(<i>a</i>) − <i>F</i>(<i>b</i>)`, `<i>f</i>(<i>b</i>) − <i>f</i>(<i>a</i>)`, `<i>F</i>(<i>b</i>) + <i>F</i>(<i>a</i>)`], `Dabei ist <i>F</i> irgendeine Stammfunktion von <i>f</i>.`],
+    [`Eine Stammfunktion von ${f_()} = <i>x</i><sup>3</sup> ist …`, [`<i>F</i>(<i>x</i>) = ${frHTML(1, 4)}<i>x</i><sup>4</sup>`, `<i>F</i>(<i>x</i>) = 3<i>x</i><sup>2</sup>`, `<i>F</i>(<i>x</i>) = <i>x</i><sup>4</sup>`, `<i>F</i>(<i>x</i>) = ${frHTML(1, 3)}<i>x</i><sup>3</sup>`], `Exponent um 1 erhöhen und durch den neuen Exponenten teilen. Probe: (${frHTML(1, 4)}<i>x</i><sup>4</sup>)′ = <i>x</i><sup>3</sup>.`],
+    [`Zwei Stammfunktionen derselben Funktion <i>f</i> unterscheiden sich …`, ['nur um eine Konstante', 'um einen Faktor', 'gar nicht', 'um <i>f</i>(<i>x</i>)'], `Konstanten fallen beim Ableiten weg, z. B. <i>x</i><sup>2</sup> und <i>x</i><sup>2</sup> + 5.`],
+    [`Der Graph von <i>f</i> liegt zwischen <i>a</i> und <i>b</i> unterhalb der <i>x</i>-Achse. Dann ist ${intg('<i>a</i>', '<i>b</i>')} …`, ['negativ, und der Flächeninhalt ist sein Betrag', 'positiv und gleich dem Flächeninhalt', 'gleich null', 'nicht definiert'], `Das Integral misst orientierte Flächen: unterhalb der <i>x</i>-Achse zählen sie negativ.`],
+    [`<i>r</i>(<i>t</i>) ist eine Zuflussrate in Liter pro Minute. Was gibt ${intg('0', '5', '<i>r</i>(<i>t</i>)', 't')} an?`, ['die Wassermenge, die in den ersten 5 Minuten zufließt', 'die Zuflussrate zum Zeitpunkt <i>t</i> = 5', 'die größte Zuflussrate', 'die Steigung von <i>r</i> bei <i>t</i> = 5'], `Das Integral einer Änderungsrate liefert die Gesamtänderung (Rekonstruktion des Bestands).`],
+    [`<i>f</i> wechselt im Intervall [<i>a</i>; <i>b</i>] das Vorzeichen. Wie berechnet man die Fläche zwischen Graph und <i>x</i>-Achse?`, ['Teilintegrale zwischen den Nullstellen einzeln berechnen und ihre Beträge addieren', `einfach ${intg('<i>a</i>', '<i>b</i>')} berechnen`, `${intg('<i>a</i>', '<i>b</i>', f_(1))} berechnen`, 'die Teilintegrale multiplizieren'], `Sonst heben sich Flächen oberhalb und unterhalb der <i>x</i>-Achse gegenseitig auf.`],
+    [`${intg('<i>a</i>', '<i>a</i>')} = …`, ['0', `${f_(0, '<i>a</i>')}`, '1', `<i>F</i>(<i>a</i>)`], `<i>F</i>(<i>a</i>) − <i>F</i>(<i>a</i>) = 0.`],
+    [`Eine Stammfunktion von ${f_()} = 6<i>x</i><sup>2</sup> − 4<i>x</i> + 1 ist …`, [`<i>F</i>(<i>x</i>) = 2<i>x</i><sup>3</sup> − 2<i>x</i><sup>2</sup> + <i>x</i>`, `<i>F</i>(<i>x</i>) = 12<i>x</i> − 4`, `<i>F</i>(<i>x</i>) = 6<i>x</i><sup>3</sup> − 4<i>x</i><sup>2</sup> + <i>x</i>`, `<i>F</i>(<i>x</i>) = 2<i>x</i><sup>3</sup> − 4<i>x</i><sup>2</sup> + <i>x</i>`], `Probe durch Ableiten: (2<i>x</i><sup>3</sup> − 2<i>x</i><sup>2</sup> + <i>x</i>)′ = 6<i>x</i><sup>2</sup> − 4<i>x</i> + 1.`],
+    [`Eine Stammfunktion von ${f_()} = 5 ist …`, [`<i>F</i>(<i>x</i>) = 5<i>x</i>`, `<i>F</i>(<i>x</i>) = 0`, `<i>F</i>(<i>x</i>) = 5`, `<i>F</i>(<i>x</i>) = 5<i>x</i><sup>2</sup>`], `(5<i>x</i>)′ = 5.`],
+    [`Es gilt ${intg('<i>a</i>', '<i>b</i>')} = −${intg('<i>b</i>', '<i>a</i>')}.`, [W, F], `Wahr: Vertauscht man die Grenzen, ändert sich das Vorzeichen.`],
+    [`Für ganzrationale Funktionen gilt: ${intg('<i>a</i>', '<i>b</i>', `(${f_()} + <i>g</i>(<i>x</i>))`)} = …`, [`${intg('<i>a</i>', '<i>b</i>')} + ${intg('<i>a</i>', '<i>b</i>', '<i>g</i>(<i>x</i>)')}`, `${intg('<i>a</i>', '<i>b</i>')} · ${intg('<i>a</i>', '<i>b</i>', '<i>g</i>(<i>x</i>)')}`, `<i>F</i>(<i>b</i>) + <i>G</i>(<i>a</i>)`, `${f_(0, '<i>b</i>')} + <i>g</i>(<i>a</i>)`], `Summenregel für Integrale.`],
+  ],
+  efkt: [
+    [`(${ex_('<i>x</i>')})′ = …`, [ex_('<i>x</i>'), `<i>x</i>·${ex_('<i>x</i>−1')}`, 'e', ex_('<i>x</i>−1')], `Die e-Funktion ist ihre eigene Ableitung.`],
+    [`Welche Aussage über ${f_()} = ${ex_('<i>x</i>')} stimmt?`, [`${ex_('<i>x</i>')} > 0 für alle <i>x</i>`, `<i>f</i> hat bei <i>x</i> = 0 eine Nullstelle`, `<i>f</i> ist streng monoton fallend`, `<i>f</i>(0) = 0`], `Der Graph verläuft immer oberhalb der <i>x</i>-Achse, es gibt keine Nullstelle. Es ist <i>f</i>(0) = 1.`],
+    [`${ex_('0')} = …`, ['1', '0', 'e', 'nicht definiert'], `Jede Zahl (außer 0) hoch 0 ergibt 1.`],
+    [`ln(e) = …`, ['1', '0', 'e', 'nicht definiert'], `Denn ${ex_('1')} = e.`],
+    [`ln(1) = …`, ['0', '1', 'e', 'nicht definiert'], `Denn ${ex_('0')} = 1.`],
+    [`Die Gleichung ${ex_('<i>x</i>')} = 5 hat die Lösung …`, ['<i>x</i> = ln(5)', `<i>x</i> = ${frHTML(5, 'e')}`, `<i>x</i> = ${ex_('5')}`, '<i>x</i> = 5 − e'], `ln ist die Umkehrung von e hoch: ${ex_('ln(5)')} = 5.`],
+    [`Die Gleichung ${ex_('<i>x</i>')} = −3 …`, ['hat keine Lösung', 'hat die Lösung <i>x</i> = ln(−3)', 'hat die Lösung <i>x</i> = −ln(3)', 'hat die Lösung <i>x</i> = −3'], `${ex_('<i>x</i>')} ist immer positiv. ln(−3) ist nicht definiert.`],
+    [`Wie verläuft der Graph von ${f_()} = ${ex_('−<i>x</i>')}?`, ['streng monoton fallend, für <i>x</i> → +∞ nähert er sich der <i>x</i>-Achse', 'streng monoton steigend', 'er hat eine Nullstelle bei <i>x</i> = 0', 'achsensymmetrisch zur <i>y</i>-Achse'], `Es ist der an der <i>y</i>-Achse gespiegelte Graph von ${ex_('<i>x</i>')}.`],
+    [`Was bedeutet ln(7)?`, [`die Zahl, mit der man e potenzieren muss, um 7 zu erhalten`, '7 geteilt durch e', `${ex_('7')}`, '7·e'], `Es gilt ${ex_('ln(7)')} = 7.`],
+    [`${ex_('ln(4)')} = …`, ['4', 'ln(4)', 'e<sup>4</sup>', '1'], `e hoch und ln heben sich auf.`],
+    [`<i>f</i>(<i>t</i>) = 200·${ex_('0,3<i>t</i>')} beschreibt …`, ['exponentielles Wachstum mit Anfangswert 200', 'exponentielle Abnahme mit Anfangswert 200', 'lineares Wachstum um 0,3 pro Zeiteinheit', 'exponentielles Wachstum mit Anfangswert 0,3'], `<i>f</i>(0) = 200, und der Exponent ist positiv: Wachstum.`],
+    [`<i>f</i>(<i>t</i>) = 50·${ex_('−0,1<i>t</i>')}. Was gibt die Zahl 50 an?`, ['den Anfangswert <i>f</i>(0)', 'den Wert nach 50 Zeiteinheiten', 'die Abnahme pro Zeiteinheit', 'den Grenzwert für <i>t</i> → ∞'], `<i>f</i>(0) = 50·${ex_('0')} = 50.`],
+    [`Für alle <i>x</i> gilt ${ex_('2<i>x</i>')} = (${ex_('<i>x</i>')})<sup>2</sup>.`, [W, F], `Wahr nach den Potenzgesetzen. Das braucht man z. B. beim Ausklammern von ${ex_('<i>x</i>')}.`],
+  ],
+  regeln2: [
+    [`Produktregel: (<i>u</i>·<i>v</i>)′ = …`, [`<i>u</i>′·<i>v</i> + <i>u</i>·<i>v</i>′`, `<i>u</i>′·<i>v</i>′`, `<i>u</i>′·<i>v</i> − <i>u</i>·<i>v</i>′`, `<i>u</i>·<i>v</i>′`], `Jeder Faktor wird einmal abgeleitet, der andere bleibt stehen.`],
+    [`Kettenregel: (${ex_('<i>a</i><i>x</i>+<i>b</i>')})′ = …`, [`<i>a</i>·${ex_('<i>a</i><i>x</i>+<i>b</i>')}`, ex_('<i>a</i><i>x</i>+<i>b</i>'), `(<i>a</i><i>x</i> + <i>b</i>)·${ex_('<i>a</i><i>x</i>+<i>b</i>−1')}`, ex_('<i>a</i>')], `Äußere Ableitung (e hoch …) mal innere Ableitung (<i>a</i>).`],
+    [`${f_()} = ${ex_('3<i>x</i>')}. Dann ist ${f_(1)} = …`, [`3${ex_('3<i>x</i>')}`, ex_('3<i>x</i>'), `3<i>x</i>·${ex_('3<i>x</i>−1')}`, ex_('3')], `Innere Ableitung von 3<i>x</i> ist 3.`],
+    [`${f_()} = <i>x</i>·${ex_('<i>x</i>')}. Dann ist ${f_(1)} = …`, [`(<i>x</i> + 1)·${ex_('<i>x</i>')}`, ex_('<i>x</i>'), `<i>x</i>·${ex_('<i>x</i>')}`, `<i>x</i>·${ex_('<i>x</i>−1')}`], `Produktregel: 1·${ex_('<i>x</i>')} + <i>x</i>·${ex_('<i>x</i>')} = (<i>x</i> + 1)·${ex_('<i>x</i>')}.`],
+    [`${f_()} = ${ex_('−<i>x</i>')}. Dann ist ${f_(1)} = …`, [`−${ex_('−<i>x</i>')}`, ex_('−<i>x</i>'), ex_('<i>x</i>'), `−<i>x</i>·${ex_('−<i>x</i>−1')}`], `Innere Ableitung von −<i>x</i> ist −1.`],
+    [`Für ${f_()} = (2<i>x</i> + 1)·${ex_('0,5<i>x</i>')} braucht man …`, ['Produkt- und Kettenregel', 'nur die Potenzregel', 'nur die Kettenregel', 'nur die Produktregel'], `Es ist ein Produkt, und im zweiten Faktor steckt eine innere Funktion 0,5<i>x</i>.`],
+    [`Warum klammert man bei ${f_(1)} = 2${ex_('<i>x</i>')} + 2<i>x</i>·${ex_('<i>x</i>')} den Faktor ${ex_('<i>x</i>')} aus?`, [`Damit man ${f_(1)} = 0 mit dem Satz vom Nullprodukt lösen kann – ${ex_('<i>x</i>')} ist nie 0.`, `Weil ${ex_('<i>x</i>')} = 0 sein kann.`, 'Weil man sonst falsch abgeleitet hätte.', 'Damit der Graph symmetrisch wird.'], `Aus (2 + 2<i>x</i>)·${ex_('<i>x</i>')} = 0 folgt 2 + 2<i>x</i> = 0, also <i>x</i> = −1.`],
+    [`${f_()} = 5${ex_('2<i>x</i>−1')}. Dann ist ${f_(1)} = …`, [`10${ex_('2<i>x</i>−1')}`, `5${ex_('2<i>x</i>−1')}`, `10<i>x</i>·${ex_('2<i>x</i>−1')}`, `2${ex_('2<i>x</i>−1')}`], `5·${ex_('2<i>x</i>−1')}·2 = 10${ex_('2<i>x</i>−1')}.`],
+    [`Die Gleichung (<i>x</i> − 3)·${ex_('<i>x</i>')} = 0 hat die Lösungsmenge …`, ['<i>L</i> = {3}', '<i>L</i> = {0; 3}', '<i>L</i> = { }', '<i>L</i> = {−3}'], `${ex_('<i>x</i>')} ist nie 0, also muss <i>x</i> − 3 = 0 sein.`],
+    [`${f_()} = <i>x</i><sup>2</sup>·${ex_('<i>x</i>')}. Dann ist ${f_(1)} = …`, [`(<i>x</i><sup>2</sup> + 2<i>x</i>)·${ex_('<i>x</i>')}`, `2<i>x</i>·${ex_('<i>x</i>')}`, `(<i>x</i><sup>2</sup> + 2)·${ex_('<i>x</i>')}`, `(2<i>x</i> + 1)·${ex_('<i>x</i>')}`], `Produktregel: 2<i>x</i>·${ex_('<i>x</i>')} + <i>x</i><sup>2</sup>·${ex_('<i>x</i>')}.`],
+    [`Die Ableitung von ${f_()} = ${ex_('2<i>x</i>')} ist ${f_(1)} = ${ex_('2<i>x</i>')}.`, [F, W], `Falsch: Die innere Ableitung 2 fehlt. Richtig ist ${f_(1)} = 2${ex_('2<i>x</i>')}.`],
+  ],
+};
+const WI_LEVELS = [
+  { id: 1, title: 'Ableitungsregeln und Begriffe', ex: 'Potenzregel, Tangente', pool: ['regeln'] },
+  { id: 2, title: 'Extrem- und Wendepunkte', ex: 'notwendige und hinreichende Bedingung', pool: ['bed'] },
+  { id: 3, title: 'Monotonie, Krümmung, Graphen', ex: 'Monotoniesatz, Symmetrie', pool: ['graph'] },
+  { id: 4, title: 'Integralrechnung', ex: 'Stammfunktion, Hauptsatz', pool: ['integral'] },
+  { id: 5, title: 'Gemischt', ex: 'alles aus Teil 1', pool: ['regeln', 'bed', 'graph', 'integral'] },
+];
+const WI2_LEVELS = [
+  { id: 1, title: 'e-Funktion und ln', ex: 'eˣ > 0, ln(1) = 0', pool: ['efkt'] },
+  { id: 2, title: 'Ketten- und Produktregel', ex: '(<i>u</i>·<i>v</i>)′', pool: ['regeln2'] },
+  { id: 3, title: 'Gemischt', ex: 'alles aus Teil 2', pool: ['efkt', 'regeln2'] },
+];
+// Fragen ohne direkte Wiederholung ziehen
+const recent = {};
+function makeQuiz(levels, tag) {
+  return level => {
+    const lv = levels.find(l => l.id === level);
+    const all = lv.pool.flatMap(p => POOL[p]);
+    const key = tag + level; recent[key] = recent[key] || [];
+    let cand = all.filter(qq => !recent[key].includes(qq[0]));
+    if (!cand.length) { recent[key] = []; cand = all; }
+    const [qText_, opts, expl] = pick(cand);
+    recent[key].push(qText_); if (recent[key].length > Math.min(8, all.length - 1)) recent[key].shift();
+    const tf = opts.length === 2 && opts.includes(W);
+    const list = tf ? [W, F] : shuffle(opts.slice());
+    return { mode: 'quiz', prompt: tf ? 'Wahr oder falsch?' : 'Wähle die richtige Antwort.', q: qText_, options: list.map(o => ({ html: o, ok: o === opts[0] })), tf, why: expl };
+  };
+}
+
+// ================================================================
+//  Oberfläche
+// ================================================================
+const ICO_GRAPH = '<svg viewBox="0 0 40 30" width="34" height="26" aria-hidden="true"><path d="M2 26 C10 2, 16 2, 20 15 S30 28, 38 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const TOPICS = [
+  { id: 'abl1', part: 1, title: 'Ableiten', ico: '<i>f</i> ′', levels: A1_LEVELS, make: makeA1 },
+  { id: 'gl1', part: 1, title: 'Gleichungen lösen', ico: '<i>x</i>=?', levels: G1_LEVELS, make: makeG1 },
+  { id: 'gr1', part: 1, title: 'Graphen lesen', ico: ICO_GRAPH, levels: GR_LEVELS, make: makeGR },
+  { id: 'wt1', part: 1, title: 'Wissenstest', ico: '?', levels: WI_LEVELS, make: makeQuiz(WI_LEVELS, 'w1'), quiz: true },
+  { id: 'abl2', part: 2, title: 'Ableiten mit e', ico: '(e<sup><i>x</i></sup>)′', levels: A2_LEVELS, make: makeA2 },
+  { id: 'gl2', part: 2, title: 'Gleichungen mit e und ln', ico: 'ln', levels: G2_LEVELS, make: makeG2 },
+  { id: 'wt2', part: 2, title: 'Wissenstest', ico: '?', levels: WI2_LEVELS, make: makeQuiz(WI2_LEVELS, 'w2'), quiz: true },
+];
+const PARTS = {
+  1: { title: 'Teil 1 · Ganzrationale Funktionen', sub: 'ab Beginn der Q1', area: 'Analysis' },
+  2: { title: 'Teil 2 · e-Funktionen', sub: 'kommt später im Unterricht', area: 'Analysis' },
+};
+// Bereiche des Buchs; Geometrie und Stochastik folgen
+const AREAS = [
+  { title: 'Analysis', parts: [1, 2] },
+  { title: 'Analytische Geometrie', soon: 'Vektoren, Geraden, Ebenen', ico: '<svg viewBox="0 0 40 30" width="34" height="26" aria-hidden="true"><path d="M6 25 L32 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M34.5 5.3 L24.5 7.5 L30.5 15.6 Z" fill="currentColor"/></svg>' },
+  { title: 'Stochastik', soon: 'Wahrscheinlichkeit, Binomialverteilung', ico: '<i>P</i>(<i>X</i>)' },
+];
+const topicById = id => TOPICS.find(t => t.id === id);
+const STORE_KEY = 'mathe-oberstufe-v1';
+function loadStats() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+function saveStats(s) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { } }
+let stats = loadStats();
+const statFor = (topic, lv) => (stats[topic + ':' + lv] = stats[topic + ':' + lv] || { done: 0, first: 0 });
+const GOAL = 5; // so viele beim ersten Versuch richtig = Stufe geschafft
+
+const app = document.getElementById('app');
+const $ = sel => app.querySelector(sel);
+const bind = () => {
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => press(b.dataset.k));
+  app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => action(b.dataset.a));
+  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => choose(+b.dataset.pick));
+};
+
+// ---------- Router ----------
+function route() {
+  const h = location.hash.replace(/^#\/?/, '').split('-');
+  const tp = topicById(h[0]);
+  if (tp && h[1]) return showTask(tp, +h[1]);
+  if (tp) return showLevels(tp);
+  showHome();
+}
+window.addEventListener('hashchange', route);
+const go = h => { location.hash = h; };
+
+// ---------- Startseite ----------
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (!location.hash || location.hash === '#') showHome(); });
+function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+function doneLevels(tp) { return tp.levels.filter(l => statFor(tp.id, l.id).first >= GOAL).length; }
+function showHome() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const tile = t => { const n = doneLevels(t);
+    return `<button class="tile" data-go="#${t.id}"><span class="ico math"><span>${t.ico}</span></span><span><b>${t.title}</b>
+      <small>${t.levels.length} Stufen · ${t.quiz ? 'Fragen mit Erklärung' : t.id.startsWith('gr') ? 'mit Begründung' : 'mit Lösungsweg'}${n ? ` · <span class="okc">${n} geschafft</span>` : ''}</small></span><span class="arrow">›</span></button>`; };
+  const soonTile = ar => `<div class="tile soon"><span class="ico math"><span>${ar.ico}</span></span><span><b>Kommt bald</b><small>${ar.soon}</small></span></div>`;
+  app.innerHTML = `
+    <div class="hero"><h1>Mathe Oberstufe</h1><p>Q1 und Q2 · Wähle ein Thema zum Üben.</p></div>
+    ${AREAS.map(ar => `<h2 class="area">${ar.title}</h2>${ar.soon ? soonTile(ar) : ar.parts.map(p => `<div class="part part${p}"><h3>${PARTS[p].title}</h3><span>${PARTS[p].sub}</span></div>
+      ${TOPICS.filter(t => t.part === p).map(tile).join('')}`).join('')}`).join('')}
+    ${isStandalone() ? '' : `<div class="install"><b>📲 Als App speichern</b>
+      ${ios ? 'In Safari unten auf <b style="display:inline">Teilen</b> tippen, dann <b style="display:inline">„Zum Home-Bildschirm“</b>.'
+            : 'Im Browser-Menü <b style="display:inline">⋮</b> auf <b style="display:inline">„App installieren“</b> bzw. „Zum Startbildschirm hinzufügen“ tippen.'}
+      Danach funktioniert die App auch ohne Internet.
+      ${deferredPrompt ? '<br><button id="inst">Jetzt installieren</button>' : ''}</div>`}`;
+  bind();
+  const ib = $('#inst'); if (ib) ib.onclick = async () => { deferredPrompt.prompt(); deferredPrompt = null; };
+}
+
+// ---------- Stufenliste ----------
+function showLevels(tp) {
+  app.innerHTML = `
+    <div class="top"><button class="back" aria-label="Zurück" data-go="#">‹</button><h1>${tp.title}<span class="sub">${PARTS[tp.part].area} · ${PARTS[tp.part].title}</span></h1></div>
+    ${tp.levels.map(l => { const s = statFor(tp.id, l.id); const done = s.first >= GOAL;
+      return `<button class="level ${done ? 'done' : ''}" data-go="#${tp.id}-${l.id}"><span class="num">${done ? '✓' : l.id}</span>
+        <span><b>${l.title}</b><span class="ex math">${l.ex}</span></span>
+        <span class="prog">${s.done ? `${s.first} von ${s.done}<br>richtig` : ''}</span></button>`; }).join('')}
+    <p class="goal">Eine Stufe ist geschafft, wenn du ${GOAL} Aufgaben gleich beim ersten Versuch richtig hast.</p>
+    <button class="reset" id="reset">Fortschritt zurücksetzen</button>`;
+  bind();
+  const rb = $('#reset');
+  rb.onclick = () => {
+    if (rb.dataset.sure) { stats = {}; saveStats(stats); cur = null; showLevels(tp); }
+    else { rb.dataset.sure = '1'; rb.textContent = 'Wirklich alles löschen? Zum Bestätigen nochmal tippen.'; }
+  };
+}
+
+// ---------- Aufgabe ----------
+let cur = null; // {tp, level, task, ed, state:'input'|'ok'|'bad'|'almost', tries, showSteps, msg, hint, picked}
+function newTask(tp, level) {
+  let task, n = 0;
+  do { task = tp.make(level); n++; } while (cur && cur.task && cur.task.html && task.html === cur.task.html && n < 5); // nicht zweimal dieselbe
+  cur = { tp, level, task, ed: new Editor(), state: 'input', tries: 0, showSteps: false, msg: '', hint: '', picked: null };
+}
+function showTask(tp, level) {
+  if (!tp.levels.find(l => l.id === level)) return go('#' + tp.id);
+  if (!cur || cur.tp !== tp || cur.level !== level) newTask(tp, level);
+  renderTask();
+}
+const isEdit = t => ['fn', 'num', 'set'].includes(t.mode);
+function answerHTML() {
+  const t = cur.task, ed = cur.ed, caret = cur.state === 'input';
+  if (t.mode === 'set') {
+    const it = ed.root.items;
+    if (it.length === 1 && it[0].c === '∅') return `<span class="inp"><span class="lab"><i>L</i> =</span>&nbsp;{ }${caret ? '<span class="cursor"></span>' : ''}</span>`;
+    return `<span class="inp"><span class="lab"><i>L</i> =</span>&nbsp;{${ed.html(caret)}}</span>`;
+  }
+  return `<span class="inp"><span class="lab">${t.label}</span>&nbsp;${ed.html(caret)}</span>`;
+}
+const KEYS = {
+  fn1: [['7', '8', '9', 'x', 'del'], ['4', '5', '6', 'sq', 'clr'], ['1', '2', '3', 'sup', 'frac'], ['0', ',', '+', '-', '*'], ['(', ')', 'left', 'right', '']],
+  fn2: [['7', '8', '9', 'x', 'del'], ['4', '5', '6', 'sq', 'clr'], ['1', '2', '3', 'sup', 'frac'], ['0', ',', '+', '-', '*'], ['(', ')', 'exp', 'left', 'right']],
+  num: [['7', '8', '9', 'del'], ['4', '5', '6', 'clr'], ['1', '2', '3', 'frac'], ['-', '0', ',', 'right']],
+  set1: [['7', '8', '9', ';', 'del'], ['4', '5', '6', '∅', 'clr'], ['1', '2', '3', '+', 'frac'], ['0', ',', '-', 'sqrt', '*'], ['(', ')', 'left', 'right', '']],
+  set2: [['7', '8', '9', ';', 'del'], ['4', '5', '6', '∅', 'clr'], ['1', '2', '3', '+', 'frac'], ['0', ',', '-', 'ln', '*'], ['(', ')', 'sqrt', 'left', 'right']],
+};
+const BOX = '<span class="box"></span>';
+const KEY_LABEL = {
+  del: ['⌫', 'k2'], clr: ['C', 'k2'], left: ['‹', 'k2 nav'], right: ['›', 'k2 nav'], x: ['<i>x</i>', 'var'], '-': ['−'], '*': ['·'],
+  sq: [`${BOX}<sup>2</sup>`, 'tpl'], sup: [`${BOX}<sup><span class="box sm"></span></sup>`, 'tpl'], frac: [`<span class="kfr">${BOX}<span class="bar"></span>${BOX}</span>`, 'tpl'],
+  sqrt: [`√${BOX}`, 'tpl'], exp: [`e<sup><span class="box sm"></span></sup>`, 'tpl'], ln: ['ln', 'tpl'], '∅': ['{ }', 'k2'], ';': [';', 'k2'],
+};
+function keysHTML() {
+  const rows = KEYS[cur.task.kb];
+  const cols = rows[0].length;
+  return `<div class="keys" style="grid-template-columns:repeat(${cols},1fr)">${rows.flat().map(k => {
+    if (!k) return '<span></span>';
+    const [lab, cls] = KEY_LABEL[k] || [k, ''];
+    return `<button class="${cls || ''}" data-k="${k}" aria-label="${k}">${lab}</button>`;
+  }).join('')}<button class="go" style="grid-column:1/-1" data-k="ok">Prüfen</button></div>`;
+}
+function hintLine(t) {
+  if (t.mode === 'fn') return t.kb === 'fn2' ? 'Hochzahl mit <span class="nw">e<sup>□</sup></span> bzw. <span class="nw">□<sup>□</sup></span> · mit › wieder heraus' : 'Hochzahl mit <span class="nw">□<sup>2</sup></span> oder <span class="nw">□<sup>□</sup></span> · mit › wieder heraus · Ergebnis zusammengefasst';
+  if (t.mode === 'num') return 'Zahl eingeben, Brüche mit dem Bruch-Feld';
+  return 'Mehrere Lösungen mit ; trennen · exakte Werte (Bruch, ' + (t.kb === 'set2' ? 'ln, ' : '') + '√) · keine Lösung: { }';
+}
+function renderTask() {
+  const tp = cur.tp, lv = tp.levels.find(l => l.id === cur.level), st = statFor(tp.id, cur.level), t = cur.task;
+  const open = cur.state === 'input';
+  let body = '';
+  if (isEdit(t)) {
+    body = `
+    <div class="task">
+      <div class="q">${t.prompt}</div>
+      <div class="eq math">${t.html}</div>
+      <div class="answer math ${open ? '' : cur.state}">${answerHTML()}</div>
+      ${open ? `<div class="hint">${hintLine(t)}</div>` : ''}
+    </div>
+    ${cur.msg ? `<div class="fb info">${cur.msg}</div>` : ''}
+    ${cur.state === 'ok' ? `<div class="fb ok"><span class="big">✔</span> Richtig! ${cur.tries === 1 ? 'Gleich beim ersten Versuch.' : ''}</div>` : ''}
+    ${cur.state === 'bad' ? `<div class="fb bad"><span class="big">✘</span><span>Leider nicht richtig.${cur.hint ? `<span class="why">${cur.hint}</span>` : ''}</span></div>` : ''}
+    ${cur.state === 'almost' ? `<div class="fb almost"><span class="big">!</span><span>${cur.almostTitle || 'Fast! Das stimmt, ist aber noch nicht fertig.'} <span class="why">${cur.hint}</span></span></div>` : ''}
+    ${open ? keysHTML() : `
+      <div class="actions">
+        ${cur.state !== 'ok' ? '<button data-a="retry">↺ Nochmal</button>' : ''}
+        <button data-a="steps">${cur.showSteps ? 'Lösungsweg ▴' : 'Lösungsweg ▾'}</button>
+        <button data-a="next" class="primary ${cur.state === 'ok' ? '' : 'full'}">Nächste Aufgabe ›</button>
+      </div>
+      ${cur.showSteps ? stepsHTML(t) : ''}`}`;
+  } else {
+    body = choiceHTML(t, open);
+  }
+  app.innerHTML = `
+    <div class="top"><button class="back" aria-label="Zurück" data-go="#${tp.id}">‹</button>
+      <h1>Stufe ${lv.id}<span class="sub">${lv.title}</span></h1><span class="pill">✓ ${st.first}/${st.done}</span></div>${body}`;
+  bind();
+  fitAll();
+}
+function choiceHTML(t, open) {
+  const res = !open ? (cur.state === 'ok' ? `<div class="fb ok"><span class="big">✔</span> Richtig!</div>` : `<div class="fb bad"><span class="big">✘</span> Leider nicht richtig.</div>`) : '';
+  const after = !open ? `${res}<div class="steps-card"><h2>Begründung</h2><div class="whytext">${t.why}</div></div>
+    <div class="actions"><button data-a="next" class="primary full">Nächste ${t.mode === 'quiz' ? 'Frage' : 'Aufgabe'} ›</button></div>` : '';
+  if (t.mode === 'tf') {
+    const cls = v => open ? '' : (v === t.truth ? 'right' : cur.picked === (v ? 1 : 0) ? 'wrong' : 'dim');
+    return `<div class="task"><div class="q">${t.prompt}</div>${t.graph}<div class="stmt">${t.stmt}</div></div>
+      <div class="tf"><button class="${cls(true)}" ${open ? 'data-pick="1"' : ''}>wahr</button><button class="${cls(false)}" ${open ? 'data-pick="0"' : ''}>falsch</button></div>${after}`;
+  }
+  if (t.mode === 'mc') {
+    return `<div class="task"><div class="q">${t.prompt}</div>${t.graph}</div>
+      <div class="gopts">${t.options.map((o, i) => `<button class="gopt ${open ? '' : o.ok ? 'right' : cur.picked === i ? 'wrong' : 'dim'}" ${open ? `data-pick="${i}"` : ''}><span class="gl-key">${o.key}</span>${o.html}</button>`).join('')}</div>${after}`;
+  }
+  // Wissenstest
+  return `<div class="task"><div class="q">${t.prompt}</div><div class="quizq">${t.q}</div></div>
+    <div class="${t.tf ? 'tf' : 'opts'}">${t.options.map((o, i) => `<button class="${open ? '' : o.ok ? 'right' : cur.picked === i ? 'wrong' : 'dim'}" ${open ? `data-pick="${i}"` : ''}>${o.html}</button>`).join('')}</div>${after}`;
+}
+function choose(i) {
+  if (cur.state !== 'input') return;
+  const t = cur.task;
+  const ok = t.mode === 'tf' ? (i === 1) === t.truth : t.options[i].ok;
+  cur.picked = i; cur.tries = 1; cur.state = ok ? 'ok' : 'bad';
+  const st = statFor(cur.tp.id, cur.level); st.done++; if (ok) st.first++; saveStats(stats);
+  renderTask();
+  const c = $('.fb'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+// ---------- Lösungsweg ----------
+function stepsHTML(t) {
+  return `<div class="steps-card"><h2>Lösungsweg</h2>${renderSteps(t.steps)}</div>`;
+}
+function rowHTML(r) {
+  if (r.k === 'eq') return (r.note ? `<div class="note">⇣ ${r.note}</div>` : '') + `<div class="l">${r.l}</div><div class="e">=</div><div class="r">${r.r}</div>` + (r.op ? `<div class="op">${r.op}</div>` : '<div></div>');
+  if (r.k === 'text') return `<div class="txt">${r.html}</div>`;
+  if (r.k === 'res') return `<div class="res">${r.html}</div>`;
+  if (r.k === 'grid') return `<div class="uv">${r.rows.map(row => row.map(c => `<span>${c}</span>`).join('')).join('')}</div>`;
+  return '';
+}
+function renderSteps(items) {
+  let out = '', buf = '';
+  const flush = () => { if (buf) out += `<div class="steps-scroll"><div class="steps">${buf}</div></div>`; buf = ''; };
+  for (const it of items) {
+    if (it.k === 'text' || it.k === 'grid') { flush(); out += it.k === 'text' ? `<div class="stxt">${it.html}</div>` : `<div class="steps-scroll">${rowHTML(it)}</div>`; continue; }
+    if (it.k === 'branches') {
+      flush();
+      if (it.rule) out += `<div class="np-rule">⇣ ${it.rule}</div>`;
+      out += `<div class="branches">${it.list.map(b => `<div class="branch">${b.map(rowHTML).join('')}</div>`).join(`<span class="oder">${it.sep}</span>`)}</div>`;
+    } else buf += rowHTML(it);
+  }
+  flush();
+  return out;
+}
+// ---------- Eingabe ----------
+function press(k) {
+  if (cur.state !== 'input' || !isEdit(cur.task)) return;
+  cur.msg = '';
+  const ed = cur.ed, it = ed.root.items;
+  const isEmptySet = it.length === 1 && it[0].c === '∅';
+  if (k === 'ok') return check();
+  if (k === '∅') { ed.clear(); ed.key('∅'); }
+  else if (isEmptySet && k !== 'left' && k !== 'right') { ed.clear(); if (k !== 'del' && k !== 'clr') ed.key(k); }
+  else ed.key(k);
+  renderTask();
+}
+function check() {
+  const t = cur.task, ed = cur.ed;
+  let status = 'bad'; cur.hint = ''; cur.almostTitle = '';
+  if (ed.isEmpty()) { cur.msg = t.mode === 'set' ? 'Bitte gib zuerst eine Lösung ein (oder { } für keine Lösung).' : 'Bitte gib zuerst ein Ergebnis ein.'; return renderTask(); }
+  try {
+    if (t.mode === 'fn') {
+      const a = parseRow(ed.root);
+      if (sameFn(a, t.ref)) {
+        const issue = t.poly ? polyFormIssue(a) : null;
+        if (issue) { status = 'almost'; cur.hint = issue; } else status = 'ok';
+      } else {
+        const h = (t.hints || []).find(h => h.fn && sameFn(a, h.fn));
+        if (h) cur.hint = h.msg;
+      }
+    } else if (t.mode === 'num') {
+      const a = parseRow(ed.root, { noX: true }), v = ev(a, NaN);
+      if (near(v, t.num, 1e-9)) status = 'ok';
+      else { const h = (t.hints || []).find(h => h.num !== undefined && near(v, h.num, 1e-9)); if (h) cur.hint = h.msg; }
+    } else {
+      const ans = parseSet(ed.root);
+      const c = compareSet(ans, t.sols);
+      if (c === 'ok') status = 'ok';
+      else if (c === 'approx') { status = 'almost'; cur.almostTitle = 'Fast! Die Werte stimmen ungefähr.'; cur.hint = 'Gib die exakten Werte an, z. B. mit √, ln oder als Bruch – keine gerundeten Kommazahlen.'; }
+      else cur.hint = setHint(ans, t.sols);
+    }
+  } catch (e) {
+    if (e instanceof PErr) { cur.msg = e.message; return renderTask(); }
+    throw e;
+  }
+  cur.tries++;
+  cur.state = status;
+  if (cur.tries === 1) { const st = statFor(cur.tp.id, cur.level); st.done++; if (status === 'ok') st.first++; saveStats(stats); }
+  renderTask();
+}
+function setHint(ans, sols) {
+  if (ans.empty) return sols.length ? 'Die Gleichung hat Lösungen.' : '';
+  if (!sols.length) return '';
+  const good = ans.vals.filter(a => sols.some(s => near(a.v, s, 1e-9))).length;
+  const uniqSol = sols.length;
+  if (good === ans.vals.length && good < uniqSol) return 'Deine Zahlen stimmen, aber es fehlen noch Lösungen.';
+  if (good === uniqSol && ans.vals.length > uniqSol) return 'Alle Lösungen sind dabei, aber mindestens eine Zahl ist zu viel.';
+  return '';
+}
+function action(a) {
+  if (a === 'retry') { cur.state = 'input'; cur.showSteps = false; cur.hint = ''; }
+  else if (a === 'steps') cur.showSteps = !cur.showSteps;
+  else if (a === 'next') newTask(cur.tp, cur.level);
+  renderTask();
+  if (a === 'steps' && cur.showSteps) { const c = $('.steps-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  if (a === 'next') window.scrollTo(0, 0);
+}
+// Schrift verkleinern, bis lange Terme auf den Bildschirm passen
+function fit(el, box, min) {
+  if (!el || !box) return;
+  el.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  const wide = () => (el === box ? el.scrollWidth : el.offsetWidth) > box.clientWidth + 1;
+  while (wide() && fs > min) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+}
+function fitAll() {
+  fit($('.eq'), $('.eq'), 14); fit($('.answer'), $('.answer'), 14);
+  app.querySelectorAll('.steps-scroll').forEach(s => fit(s.firstElementChild, s, 12));
+}
+let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(fitAll, 150); });
+
+// Tastatur am Computer
+document.addEventListener('keydown', e => {
+  if (!cur || !/^#[a-z0-9]+-\d/.test(location.hash)) return;
+  if (cur.state !== 'input') { if (e.key === 'Enter') action(cur.state === 'ok' || !isEdit(cur.task) ? 'next' : 'retry'); return; }
+  if (!isEdit(cur.task)) return;
+  const kb = cur.task.kb;
+  let k = null;
+  if (/^\d$/.test(e.key)) k = e.key;
+  else k = ({ Backspace: 'del', Enter: 'ok', Escape: 'clr', ArrowLeft: 'left', ArrowRight: 'right', '-': '-', '+': '+', '*': '*', '(': '(', ')': ')', ',': ',', '.': ',', '/': 'frac', '^': 'sup',
+    ...(kb.startsWith('fn') ? { x: 'x' } : {}), ...(kb === 'fn2' ? { e: 'exp' } : {}), ...(kb.startsWith('set') ? { ';': ';', w: 'sqrt' } : {}), ...(kb === 'set2' ? { l: 'ln' } : {}) })[e.key] || null;
+  if (k) { e.preventDefault(); press(k); }
+});
+
+route();
+
+// Offline-Modus (Service Worker)
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+
+</script>
+</body>
+</html>

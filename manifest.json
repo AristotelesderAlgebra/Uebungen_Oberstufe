@@ -1,0 +1,16 @@
+{
+  "name": "Mathe Oberstufe",
+  "short_name": "Mathe Q1/Q2",
+  "description": "Mathe in der Oberstufe (Q1/Q2) üben – auch offline.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1ea",
+  "theme_color": "#2f5d9e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
